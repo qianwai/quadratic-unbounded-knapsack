@@ -1,0 +1,5 @@
+PASS  instances=117247  capacities=24546674  seed=20261228
+Brute-force instances=3503  multisets=10155911  tied_maxima=15813
+Lexicographic checks beyond cutoff (reachable only)=5585125
+Required edges checked against one max-plus convolution=42718
+Essential weights checked against a separate DP=285409

@@ -1,0 +1,9 @@
+PASS  official_samples=2  random_full_tables=40
+best_weight_1,n=4000,q=200000,median_ms=107.70,times_ms=104.85/107.70/111.92
+all_weights_close,n=4000,q=200000,median_ms=196.01,times_ms=192.24/196.01/216.47
+long_transient,n=4000,q=200000,median_ms=219.26,times_ms=191.06/219.26/223.39
+modular_ties,n=4000,q=200000,median_ms=197.28,times_ms=199.03/188.14/197.28
+dense_noise,n=4000,q=200000,median_ms=191.60,times_ms=166.62/191.60/200.39
+quadratic_loss,n=4000,q=200000,median_ms=287.46,times_ms=278.01/287.46/305.95
+binary_deficits,n=4000,q=200000,median_ms=288.81,times_ms=288.30/288.81/292.86
+PASS  max_size_answers=1400000 per repetition  seed=20051

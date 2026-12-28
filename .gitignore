@@ -1,0 +1,5 @@
+build/
+*.exe
+*.o
+/verify
+__pycache__/
