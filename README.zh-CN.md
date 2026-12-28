@@ -1,0 +1,65 @@
+# 41 行代码求解完全背包
+
+[English](README.md) · **简体中文**
+
+给定 $n$ 种物品，每种可以取无限件。求从 $0$ 到 $T$ 的**每个容量恰好装满**时的最大价值，并还原最优方案。重量为正整数，最大值为 $U$。允许负价值、缺失重量和不可达的容量。
+
+[41 行 C++17 核心函数](adaptive.hpp) 一边填表，一边为最优物品对建图。确定性**时间 $O(n+U^2+T)$，空间 $O(U+T)$**。只需 GNU C++ 标准库。
+
+[算法与证明](adaptive.md) · [交互演示](demo.html) · [对拍与实测](experiments.md)
+
+## 运行示例
+
+重量 2、3、4 的物品价值分别为 3、5、6。在容量 4，两个重量 2 的物品和单件重量 4 的价值相同，算法会删掉这件可替代的物品。容量 7 的最优价值是 **11**，还原出的重量为 **3 + 2 + 2**。
+
+```cpp
+#include "adaptive.hpp"
+
+int main() {
+    using namespace adaptiveknap;
+    std::vector<ll> p = {NONE, NONE, 3, 5, 6};
+    auto f = solve(p, 7);
+    if (f[7].first == NONE) return 1;
+    std::cout << f[7].first << '\n';
+    for (int s = 7; s > 0; s -= f[s].second)
+        std::cout << f[s].second << ' ';
+    std::cout << '\n';
+}
+```
+
+将 [example.cpp](example.cpp) 与 [adaptive.hpp](adaptive.hpp) 放在同一目录。在仓库根目录使用 GNU C++17 运行示例和快速对拍。
+
+```sh
+g++ -std=c++17 -O2 example.cpp -o example
+./example
+g++ -std=c++17 -O2 verify.cpp -o verify
+./verify
+```
+
+| 字段 | 含义 |
+|---|---|
+| `p[w]` | 重量 `w` 对应的最高价值。缺失重量填 `NONE`，下标 0 不使用。 |
+| `f[s].first` | 恰好装满容量 `s` 的最大价值，不可达时为 `NONE`。 |
+| `f[s].second` | 还原方案时要减去的重量。还原前先判断容量是否可达。 |
+
+如果**允许剩余容量**，对精确答案取前缀最大值，记下取得最大值的容量即可还原。求**最少硬币数**时，每枚硬币的价值设为 $-1$，对可达答案取相反数。处理大数前请看[输入约定](adaptive.md#怎么调用)。
+
+## 如何选择实现
+
+| 用途 | 代码 | 推导 |
+|---|---|---|
+| 比赛里直接使用 | [adaptive.hpp](adaptive.hpp) | [在线删除可替代物品](adaptive.md) |
+| 学习静态算法 | [lex.hpp](lex.hpp) | [最优对建图与两种高频重量](static.md) |
+| 改进稀疏输入的上界 | [triples.hpp](triples.hpp) · [adaptive3.hpp](adaptive3.hpp) | [静态三元组](triples.md) · [在线三元组](adaptive3.md) |
+| 接入已有的 max-plus 卷积 | [triples.hpp](triples.hpp) | [一次卷积建图](convolution.md) |
+| 处理大容量询问 | [knapsack.hpp](knapsack.hpp) · [ndpc_n.cpp](ndpc_n.cpp) · [ndpc_lowmem.cpp](ndpc_lowmem.cpp) | [周期与滚动数组](static.md#6-滚动版和大容量询问) |
+
+物品种类很少时，普通 DP 可能更快。[实验记录](experiments.md)列出了输入分布、计时和复现命令。
+
+## 逐步看转移
+
+打开 [demo.html](demo.html)，点击 GitHub 的 **Download raw file** 下载后在浏览器中打开。选择「边算边建图」和「删掉单件」，从容量 4 逐步走到 6，观察每一步还需要尝试哪些重量。演示可离线运行，每个容量都会与朴素 DP 核对。
+
+## 相关工作
+
+[静态版证明](static.md#与已有工作的关系)对照了 [Chan 和 He](https://arxiv.org/pdf/2110.02503) 以及 [Deng、Mao 和 Zhong](https://arxiv.org/pdf/2202.13484) 的工作。相对于 Chan 和 He 的性价比剪枝算法，这里的时间上界少了一个对数因子。现有检索不足以确认全球首创。

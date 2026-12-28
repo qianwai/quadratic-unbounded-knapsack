@@ -1,5 +1,7 @@
 # 完全背包的对拍和实测
 
+[English](experiments.en.md) · **简体中文** · [返回首页](README.zh-CN.md)
+
 本机为 AMD Ryzen 7 3700U，Windows，MSYS2 GCC 15.2。以下是本地运行结果，未向 OJ 提交。时间单位均为毫秒。不同机器、编译选项、输入分布会改变比较结果。
 
 ## 正确性

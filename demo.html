@@ -74,60 +74,65 @@ footer{font-size:13px;color:var(--muted);margin-top:14px}
 .variants small{font-size:13px;margin-left:4px}
 .variants button{font-size:14px;padding:5px 12px}
 @media(max-width:440px){.variants button{font-size:12px;padding:4px 7px}}
+.grid section,.control>div{min-width:0}
+html[lang=en] .pager button{padding-inline:8px}
+html[lang=en] .legend span{display:inline-flex;align-items:center}
+@media(max-width:480px){html[lang=en] .pager button{font-size:13px}html[lang=en] .metrics small{font-size:12px}}
 </style>
 </head>
 <body>
 <main>
 <header>
-<div><h1>完全背包可以少试哪些物品？</h1><p>选择一个容量，看最优方案怎样生成下一批候选。每种物品可取无限件，要求恰好装满。</p></div>
-<span class="badge" id="status" role="status"></span>
+<div><h1><span data-en="Which items can we skip?">完全背包可以少试哪些物品？</span></h1><p><span data-en="Choose a capacity to explore the next transitions. Use unlimited copies of each item to fill the capacity exactly.">选择一个容量，看最优方案怎样生成下一批候选。每种物品可取无限件，要求恰好装满。</span></p></div>
+<div class="row"><button id="language" type="button" lang="en">English</button>
+<span class="badge" id="status" role="status"></span></div>
 </header>
-<div class="variants" role="group" aria-label="切换算法">
-<button id="staticBtn" type="button">先建图 · 39 行</button>
-<button id="liveBtn" type="button">边算边建图 · 41 行</button>
-<small>切换时保留当前数据，方便比较</small>
+<div class="variants" role="group" aria-label="切换算法" data-label="Choose algorithm">
+<button id="staticBtn" type="button"><span data-en="Static · 39 lines">先建图 · 39 行</span></button>
+<button id="liveBtn" type="button"><span data-en="Online · 41 lines">边算边建图 · 41 行</span></button>
+<small><span data-en="Switch algorithms to compare the same input.">切换时保留当前数据，方便比较</span></small>
 </div>
 <section>
 <div class="control">
 <div>
 <form id="inputForm">
-<div class="line"><label for="prices">每种重量的价值</label><small>从重量 1 开始，缺项填 x</small></div>
-<div class="row" style="margin-top:7px"><input id="prices" autocomplete="off" spellcheck="false" value="0 2 3 4"><button class="primary">应用</button></div>
+<div class="line"><label for="prices"><span data-en="Values by weight">每种重量的价值</span></label><small><span data-en="Start at weight 1. Use x for missing weights.">从重量 1 开始，缺项填 x</span></small></div>
+<div class="row" style="margin-top:7px"><input id="prices" autocomplete="off" spellcheck="false" value="0 2 3 4"><button class="primary"><span data-en="Apply">应用</span></button></div>
 </form>
 <div class="tags" id="presets"></div>
 <p role="alert" id="err"></p>
 </div>
 <div>
-<div class="line"><label for="cap">当前容量 s</label><small id="rangeLabel"></small></div>
-<div class="pager" style="margin-top:7px"><button id="prev" type="button">上一格</button><input id="cap" aria-label="当前容量" type="number" min="0" value="4"><button id="next" type="button">下一格</button></div>
-<div class="row"><input aria-label="拖动容量" id="range" type="range" min="0" value="4"></div>
+<div class="line"><label for="cap"><span data-en="Capacity s">当前容量 s</span></label><small id="rangeLabel"></small></div>
+<div class="pager" style="margin-top:7px"><button id="prev" type="button"><span data-en="Previous">上一格</span></button><input id="cap" aria-label="当前容量" data-label="Current capacity" type="number" min="0" value="4"><button id="next" type="button"><span data-en="Next">下一格</span></button></div>
+<div class="row"><input aria-label="拖动容量" data-label="Adjust capacity" id="range" type="range" min="0" value="4"></div>
 </div>
 </div>
-<div id="strip" aria-label="附近容量与最优价值"></div>
-<small>上排为容量，下排为最优价值。绿色为当前容量，浅橙色为前驱链，横线表示不可达。</small>
+<div id="strip" aria-label="附近容量与最优价值" data-label="Nearby capacities and optimal values"></div>
+<small><span data-en="Capacity appears above the best value. Green marks the current state, amber traces its predecessors and a dash means unreachable.">上排为容量，下排为最优价值。绿色为当前容量，浅橙色为前驱链，横线表示不可达。</span></small>
 </section>
 <div class="grid">
 <section class="graph">
 <div class="line"><h2 id="graphTitle">可能共存的重量对</h2><span class="chip" id="edgeCount"></span></div>
 <svg id="graph" viewBox="0 0 500 330" role="img" aria-label="不同重量的有向边，箭头从度数较小的顶点指向较大的顶点"></svg>
-<div class="legend"><span><i style="background:#f6c275"></i>当前最大重量</span><span><i style="background:#00685a"></i>本轮可添入</span><span><i style="border:2px solid #718d88"></i>其他重量</span></div>
+<div class="legend"><span><i style="background:#f6c275"></i><span data-en="Largest weight">当前最大重量</span></span><span><i style="background:#00685a"></i><span data-en="Candidate">本轮可添入</span></span><span><i style="border:2px solid #718d88"></i><span data-en="Other">其他重量</span></span></div>
 <div class="rule" id="graphRule"></div>
 </section>
 <section>
 <div class="line"><h2 id="title"></h2><span class="chip" id="mode"></span></div>
 <div class="metrics">
-<div><small>最优价值</small><b id="profit"></b></div>
-<div><small>最大重量</small><b id="head"></b></div>
-<div><small>尝试种数 / 输入</small><b class="primary" id="tries"></b></div>
+<div><small><span data-en="Best value">最优价值</span></small><b id="profit"></b></div>
+<div><small><span data-en="Largest weight">最大重量</span></small><b id="head"></b></div>
+<div><small><span data-en="Tried / available">尝试种数 / 输入</span></small><b class="primary" id="tries"></b></div>
 </div>
 <div id="bag"></div>
 <p id="explain"></p>
-<div class="table"><table aria-label="向更大容量转移的候选"><thead><tr><th>添加</th><th>新容量</th><th>候选价值</th><th>最优价值</th><th>候选最大重量</th></tr></thead><tbody id="steps"></tbody></table></div>
+<div class="table"><table aria-label="向更大容量转移的候选" data-label="Candidate transitions to larger capacities"><thead><tr><th><span data-en="Add">添加</span></th><th><span data-en="Next">新容量</span></th><th><span data-en="Candidate">候选价值</span></th><th><span data-en="Best value">最优价值</span></th><th><span data-en="Largest after adding">候选最大重量</span></th></tr></thead><tbody id="steps"></tbody></table></div>
 <p id="note"></p>
 </section>
 </div>
 <details><summary id="codeSummary">查看 39 行核心函数与完整 C++17 头文件</summary>
-<div class="line"><p>返回每个容量的最优价值和选定方案的最大重量。缺失重量填 <span id="noneName">lexknap::NONE</span>。</p><button type="button" id="copy">复制头文件</button></div>
+<div class="line"><p><span data-en="Returns the best value and largest selected weight for each capacity. For missing weights use ">返回每个容量的最优价值和选定方案的最大重量。缺失重量填 </span><span id="noneName">lexknap::NONE</span><span data-en=".">。</span></p><button type="button" id="copy">复制头文件</button></div>
 <pre><code id="code">#pragma once
 #include &lt;bits/stdc++.h&gt;
 
@@ -179,7 +184,7 @@ inline vector&lt;pair&lt;ll,int&gt;&gt; solve(const vector&lt;ll&gt;&amp; p,int 
 }
 } // namespace lexknap</code></pre>
 </details>
-<footer>仅在本地计算。演示支持最大重量 1 至 14，价值为绝对值不超过 10⁹ 的整数。<a id="proof" href="README.md">完整证明</a> · <a href="experiments.md">对拍与测速</a> · <a id="source" href="lex.hpp">模板源码</a></footer>
+<footer><span data-en="Runs locally. Use weights 1–14 and integer values between −10⁹ and 10⁹. ">仅在本地计算。演示支持最大重量 1 至 14，价值为绝对值不超过 10⁹ 的整数。</span><a id="proof" href="static.md"><span data-en="Proof">完整证明</span></a> · <a id="tests" href="experiments.md"><span data-en="Tests and benchmarks">对拍与测速</span></a> · <a id="source" href="lex.hpp"><span data-en="Source">模板源码</span></a></footer>
 </main>
 <script type="text/plain" id="liveCode">#pragma once
 #include <bits/stdc++.h>
@@ -236,19 +241,40 @@ inline vector<pair<ll,int>> solve(const vector<ll>& p,int T) {
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const staticExamples=[
- ['并列最优','0 2 3 4',4],
- ['重复选取','1 7 9 9 17 21 24 25 31',26],
- ['大容量','x x x x x x x x x x -1 -1',269],
- ['不可达','x x x 5 x 8 x x x 12',17]
+let english=!navigator.language.toLowerCase().startsWith('zh');
+const tr=(zh,en)=>english?en:zh;
+const repo='https://github.com/qianwai/quadratic-unbounded-knapsack/blob/main/';
+function localize(){
+  document.documentElement.lang=tr('zh-CN','en');
+  document.title=tr('完全背包 · 转移演示','Unbounded Knapsack · Transitions');
+  $('language').lang=tr('en','zh-CN');
+  $('language').textContent=tr('English','简体中文');
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    el.dataset.zh ??= el.textContent;
+    el.textContent=tr(el.dataset.zh,el.dataset.en);
+  });
+  document.querySelectorAll('[data-label]').forEach(el=>{
+    el.dataset.original ??= el.getAttribute('aria-label');
+    el.setAttribute('aria-label',tr(el.dataset.original,el.dataset.label));
+  });
+  $('tests').href=repo+tr('experiments.md','experiments.en.md');
+}
+function getExamples(live){
+  const staticExamples=[
+ [tr('并列最优','Tied optima'),'0 2 3 4',4],
+ [tr('重复选取','Repeated items'),'1 7 9 9 17 21 24 25 31',26],
+ [tr('大容量','Large capacity'),'x x x x x x x x x x -1 -1',269],
+ [tr('不可达','Unreachable'),'x x x 5 x 8 x x x 12',17]
 ];
 const liveExamples=[
- ['最轻两件','-1 -1 x -1 x x x -1',6],
- ['删掉单件','0 2 3 4',4],
- ['次数筛选','-1 x -1 x x x x x -1',50],
- ['标记点','-1 -1 x -1 x x -1',9]
+ [tr('最轻两件','Lightest pair'),'-1 -1 x -1 x x x -1',6],
+ [tr('删掉单件','Drop an item'),'0 2 3 4',4],
+ [tr('次数筛选','Filter by count'),'-1 x -1 x x x x x -1',50],
+ [tr('标记点','Marked vertices'),'-1 -1 x -1 x x -1',9]
 ];
-let live=false,examples=staticExamples;
+  return live?liveExamples:staticExamples;
+}
+let live=false,examples;
 const baseCode=$('code').textContent;
 const shown=v=>Number.isFinite(v)?String(v):'—';
 function solve(p,M){
@@ -286,9 +312,9 @@ function solve(p,M){
     for(let x=s<D?s:big[s];x;x=s<D?jump[x]:big[jump[x]]){
       const w=head[x];
       if(x-jump[x]>w)distinct[s]=false;
-      add(w,s<D?'重复':'高频');
+      add(w,s<D?tr('重复','repeat'):tr('高频','frequent'));
     }
-    if(distinct[s]) for(const w of g[i]) add(w,s?'出边':'单件');
+    if(distinct[s]) for(const w of g[i]) add(w,s?tr('出边','edge'):tr('单件','item'));
   }
   const plain=[0];
   for(let t=1;t<=M;t++){
@@ -297,7 +323,7 @@ function solve(p,M){
       const z=plain[t-w]+p[w];
       if(z>=v){v=z;j=w}
     }
-    if(f[t]!==v||head[t]!==j)throw Error("容量 "+t+" 没有通过朴素 DP 检查。");
+    if(f[t]!==v||head[t]!==j)throw Error(tr("容量 ","Capacity ")+t+tr(" 没有通过朴素 DP 检查。"," failed the ordinary DP check."));
     plain.push(v);
   }
   return {p,U,M,R,D,f,head,jump,big,tries,g,edges,deg,distinct};
@@ -330,12 +356,12 @@ function solveLive(p,M) {
     }
     for(let x=top[s];x&&cnt[x]>=m-1;x=top[jump[x]]) {
       lo[s]=head[x];
-      add(head[x],m===1?'重复':'次数');
+      add(head[x],m===1?tr('重复','repeat'):tr('次数','count'));
     }
     if(m>1)continue;
     distinct[s]=true;
     if(i===s) {
-      for(const w of items)add(w,'配对');
+      for(const w of items)add(w,tr('配对','pair'));
       items.push(i);
     } else {
       if(s===i+lo[s]) {
@@ -346,7 +372,7 @@ function solveLive(p,M) {
         }
       }
       const u=lo[s];
-      for(const w of hot[u]<=s?high:g[u])add(w,hot[u]<=s?'标记':'邻居');
+      for(const w of hot[u]<=s?high:g[u])add(w,hot[u]<=s?tr('标记','marked'):tr('邻居','neighbor'));
     }
   }
   const plain=[0];
@@ -359,47 +385,47 @@ function solveLive(p,M) {
     if(s<=U&&p[s]>v){kept.push(s);v=p[s];j=s}
     let full=-Infinity;
     for(const w of g[0])if(w<=s)full=Math.max(full,plain[s-w]+p[w]);
-    if(v!==full||f[s]!==full||head[s]!==j)throw Error('容量 '+s+' 没有通过朴素 DP 检查。');
+    if(v!==full||f[s]!==full||head[s]!==j)throw Error(tr('容量 ','Capacity ')+s+tr(' 没有通过朴素 DP 检查。',' failed the ordinary DP check.'));
     plain.push(v);
   }
   return {p,U,M,f,head,jump,top,cnt,lo,distinct,tries,before,hot,edges,g,kept};
 }
 function liveExplain(s) {
   const {f,p,head,U,top,cnt,lo,before,hot}=model;
-  if(!s)return '按重量从小到大读入，空方案只用来初始化。';
-  if(!Number.isFinite(f[s]))return '无法恰好拼出这个容量，不产生转移。';
+  if(!s)return tr('按重量从小到大读入，空方案只用来初始化。','Read weights in order. The empty packing initializes the table.');
+  if(!Number.isFinite(f[s]))return tr('无法恰好拼出这个容量，不产生转移。','No exact packing exists here, so there are no transitions.');
   let text='';
   if(s<=U&&Number.isFinite(p[s])) {
-    if(head[s]===s)text='单件价值 '+p[s]+'，'+(Number.isFinite(before[s])?'优于先前的 '+before[s]:'更轻的物品无法拼出该重量')+'，保留。';
-    else text='单件价值 '+p[s]+'，已有方案的价值为 '+before[s]+'，删掉单件 '+s+'。';
+    if(head[s]===s)text=tr('单件价值 ','Single item value ')+p[s]+tr('，',', ')+(Number.isFinite(before[s])?tr('优于先前的 ','beating the previous value of ')+before[s]:tr('更轻的物品无法拼出该重量','no lighter combination fits'))+tr('，保留。','. Keep it. ');
+    else text=tr('单件价值 ','Single item value ')+p[s]+tr('，已有方案的价值为 ','. The current best is ')+before[s]+tr('，删掉单件 ','. Drop weight ')+s+tr('。','. ');
   }
   const m=cnt[top[s]];
-  if(m>1)return text+'最多出现 '+m+' 次。只尝试至少出现 '+(m-1)+' 次、且次数不低于所有更轻物品的重量。';
-  if(head[s]===s)return text+'试着重复一次，并和此前保留的每种重量配对。';
+  if(m>1)return text+tr('最多出现 ','Maximum count ')+m+tr(' 次。只尝试至少出现 ','. Try counts of at least ')+(m-1)+tr(' 次、且次数不低于所有更轻物品的重量。',' that also match or exceed every lighter weight’s count.');
+  if(head[s]===s)return text+tr('试着重复一次，并和此前保留的每种重量配对。','Try another copy and pair it with each earlier retained weight.');
   const u=lo[s];
-  return text+'先尝试已有重量。最轻的 '+u+(hot[u]<=s?' 已标记，再试所有标记点。':' 未标记，再试它的邻居。')+'同一重量合并显示。';
+  return text+tr('先尝试已有重量。最轻的 ','Try the existing weights first. The lightest weight ')+u+(hot[u]<=s?tr(' 已标记，再试所有标记点。',' is marked, so try all marked weights. '):tr(' 未标记，再试它的邻居。',' is unmarked, so try its neighbors. '))+tr('同一重量合并显示。','Duplicate attempts appear only once.');
 }
 let model,cap=4;
 function load(prices,at){
   try {
     const parts=prices.trim().split(/[\s,，]+/);
-    if(!prices.trim()||parts.length>14)throw Error('请填写 1 到 14 个值。');
+    if(!prices.trim()||parts.length>14)throw Error(tr('请填写 1 到 14 个值。','Enter 1 to 14 values.'));
     const p=[-Infinity];
     for(const s of parts) {
       if(/^(x|X|-|—)$/.test(s))p.push(-Infinity);
       else if(/^[+-]?\d+$/.test(s)&&Math.abs(Number(s))<=1e9)p.push(Number(s));
-      else throw Error('只接受整数或表示缺项的 x。');
+      else throw Error(tr('只接受整数或表示缺项的 x。','Use integers from −10⁹ to 10⁹ or x for a missing item.'));
     }
-    if(!p.some(Number.isFinite))throw Error('至少需要一种可用物品。');
+    if(!p.some(Number.isFinite))throw Error(tr('至少需要一种可用物品。','Provide at least one available item.'));
     model=(live?solveLive:solve)(p,1000+parts.length);
     $('prices').value=prices;
-    $('status').textContent='已与朴素 DP 逐格核对 ✓';
+    $('status').textContent=tr('已与朴素 DP 逐格核对 ✓','Checked against ordinary DP ✓');
     $('err').textContent='';
-    $('rangeLabel').textContent='0 至 1000，可直接输入';
+    $('rangeLabel').textContent=tr('0 至 1000，可直接输入','Type a number from 0 to 1000');
     $('cap').max=$('range').max=1000;
     [...$('presets').children].forEach((b,k)=>b.classList.toggle('active',prices===examples[k][1]));
     select(at);
-  } catch(e){$('err').textContent=e.message+' 仍显示上一次的结果。'}
+  } catch(e){$('err').textContent=e.message+tr(' 仍显示上一次的结果。',' Showing the last valid result.')}
 }
 function draw(s){
   const {deg,p,g,head,distinct,tries}=model;
@@ -426,20 +452,20 @@ function draw(s){
     const [x,y]=pos[u],current=u===i,active=hi.has(u);
     const d=live?edges.filter(([a,b])=>u===a||u===b).length:deg[u];
     const fill=current?'#ffe0ad':active?'#00685a':'#fff',border=active?'#00685a':current?'#bb7416':'#718d88';
-    svg+='<g transform="translate('+x+' '+y+')"><title>重量 '+u+'，价值 '+p[u]+'，度数 '+d+'</title><circle r="'+r+'" fill="'+fill+'" stroke="'+border+'" stroke-width="'+(current||active?3:1.5)+'"/>';
+    svg+='<g transform="translate('+x+' '+y+')"><title>'+tr("重量 ","Weight ")+u+tr('，价值 ',', value ')+p[u]+tr('，度数 ',', degree ')+d+'</title><circle r="'+r+'" fill="'+fill+'" stroke="'+border+'" stroke-width="'+(current||active?3:1.5)+'"/>';
     if(active&&current)svg+='<circle r="'+(r+4)+'" stroke="#00685a" fill="none" stroke-width="1.5"/>';
     if(isHot(u))svg+='<circle cx="'+(r*.77)+'" cy="'+(-r*.77)+'" r="6" stroke="white" stroke-width="2" fill="#8c4eaa"/>';
     svg+='<text y="6" text-anchor="middle" font-size="18" font-weight="700" fill="'+(active&&!current?'white':'#152f38')+'">'+u+'</text></g>';
   }
-  if(!n)svg+='<text x="250" y="160" text-anchor="middle" font-size="18" fill="#51686f">尚未保留物品</text>';
+  if(!n)svg+='<text x="250" y="160" text-anchor="middle" font-size="18" fill="#51686f">'+tr('尚未保留物品','No items retained yet')+'</text>';
   $('graph').innerHTML=svg;
-  $('edgeCount').textContent=n+' 个点 · '+edges.length+' 条边';
+  $('edgeCount').textContent=n+tr(' 个点 · ',n===1?' node · ':' nodes · ')+edges.length+tr(' 条边',edges.length===1?' edge':' edges');
   if(live){
     const removed=g[0].filter(w=>w<=s&&!items.includes(w)),marked=items.filter(isHot);
-    $('graphRule').textContent='只画当前已保留的重量。当最优方案恰好用两种重量各一件，就在两点间连边。度数的平方达到当前容量时，用紫点标记。'+(marked.length?'已标记 '+marked.join('、')+'。':'')+(removed.length?'已删去 '+removed.join('、')+'。':'');
+    $('graphRule').textContent=tr('只画当前已保留的重量。当最优方案恰好用两种重量各一件，就在两点间连边。度数的平方达到当前容量时，用紫点标记。','Only retained weights appear. An edge connects the two distinct items of a chosen two-item packing. A purple dot marks a vertex once its squared degree reaches the current capacity. ')+(marked.length?tr('已标记 ','Marked weights ')+marked.join(tr('、',', '))+tr('。','. '):'')+(removed.length?tr('已删去 ','Removed weights ')+removed.join(tr('、',', '))+tr('。','. '):'');
     return;
   }
-  $('graphRule').textContent='圆内数字为重量。每个和只留总价值最高的一对，并列时优先包含更大重量的一对。箭头指向度数较大的一端，同度时指向较大的重量。'+(i?'当前最大重量 '+i+' 的度数是 '+deg[i]+'，出邻居为 '+(g[i].join('、')||'空集')+'。':'');
+  $('graphRule').textContent=tr('圆内数字为重量。每个和只留总价值最高的一对，并列时优先包含更大重量的一对。箭头指向度数较大的一端，同度时指向较大的重量。','Nodes show weights. For each sum, keep the best pair, breaking ties by the larger weight. Arrows point toward higher degree, then higher weight. ')+(i?tr('当前最大重量 ','Largest weight ')+i+tr(' 的度数是 ',' has degree ')+deg[i]+tr('，出邻居为 ',' and outgoing neighbors ')+(g[i].join(tr('、',', '))||tr('空集','∅'))+tr('。','. '):'');
 }
 function select(t){
   const s=cap=Math.max(0,Math.min(1000,Math.trunc(Number(t)||0)));
@@ -447,29 +473,29 @@ function select(t){
   const ok=Number.isFinite(f[s]),i=head[s],list=tries[s];
   $('cap').value=$('range').value=s;
   $('prev').disabled=!s;$('next').disabled=s===1000;
-  $('title').textContent='从容量 '+s+' 出发';
-  $('mode').textContent=!ok?'不可达':!s?'空方案':s>=D?'只试高频重量':distinct[s]?'重量互异':'有重复重量';
-  if(live&&ok&&s)$('mode').textContent=i===s?'保留单件':distinct[s]?'重量互异':'有重复重量';
+  $('title').textContent=tr('从容量 ','From capacity ')+s+tr(' 出发','');
+  $('mode').textContent=!ok?tr('不可达','Unreachable'):!s?tr('空方案','Empty packing'):s>=D?tr('只试高频重量','Frequent only'):distinct[s]?tr('重量互异','Distinct weights'):tr('有重复重量','Repeated weights');
+  if(live&&ok&&s)$('mode').textContent=i===s?tr('保留单件','Keep item'):distinct[s]?tr('重量互异','Distinct weights'):tr('有重复重量','Repeated weights');
   $('profit').textContent=shown(f[s]); $('profit').classList.toggle('long',shown(f[s]).length>7);
   $('head').textContent=i||'—'; $('tries').textContent=list.length+' / '+g[0].length;
   const bag=[],path=new Set();
   for(let x=s;head[x];x-=head[x])path.add(x-head[x]);
   for(let x=s;head[x];x=jump[x]){const w=head[x],c=(x-jump[x])/w;bag.push((x===s?'<em>'+w+'</em>':w)+(c>1?' × '+c:''))}
-  $('bag').innerHTML=!ok?'无法恰好装满':s?bag.join(' + ')+' = '+s:'空集';
-  $('explain').textContent=live?liveExplain(s):!ok?'没有可行前驱，因此不发出转移。':!s?'从空方案分别尝试每种单件。':s>=D?'当前容量达到 '+D+'，只需尝试出现至少 '+R+' 次的重量。这样的重量最多两种。':distinct[s]?'先试已有的重量，再试最大重量 '+i+' 的出邻居。':'已有重复重量，枚举方案中每种已有重量各一次就够了。';
+  $('bag').innerHTML=!ok?tr('无法恰好装满','No exact fill'):s?bag.join(' + ')+' = '+s:tr('空集','∅');
+  $('explain').textContent=live?liveExplain(s):!ok?tr('没有可行前驱，因此不发出转移。','No packing reaches this state, so no transitions leave it.'):!s?tr('从空方案分别尝试每种单件。','Try each item from the empty packing.'):s>=D?tr('当前容量达到 ','At or above ')+D+tr('，只需尝试出现至少 ',', try only weights with count at least ')+R+tr(' 次的重量。这样的重量最多两种。','. At most two qualify.'):distinct[s]?tr('先试已有的重量，再试最大重量 ','Try existing weights first, then the outgoing neighbors of weight ')+i+tr(' 的出邻居。','.'):tr('已有重复重量，枚举方案中每种已有重量各一次就够了。','A weight repeats. Try each weight already in the packing once.');
   const body=$('steps');body.textContent='';
   for(const {w,t,v,j,kind} of list){
-    const tr=document.createElement('tr');
-    tr.innerHTML='<td><button '+(t>1000?'disabled':'')+' title="跳至新容量">＋'+w+' · '+kind+'</button></td><td>'+t+'</td><td class="'+(v===f[t]?'win':'')+'">'+v+'</td><td>'+f[t]+'</td><td>'+j+'</td>';
-    tr.querySelector('button').onclick=()=>select(t);body.append(tr);
+    const row=document.createElement('tr');
+    row.innerHTML='<td><button '+(t>1000?'disabled':'')+' title="'+tr('跳至新容量','Jump to capacity')+'">＋'+w+' · '+kind+'</button></td><td>'+t+'</td><td class="'+(v===f[t]?'win':'')+'">'+v+'</td><td>'+f[t]+'</td><td>'+j+'</td>';
+    row.querySelector('button').onclick=()=>select(t);body.append(row);
   }
   const example=list.find(a=>a.w<i&&a.v===f[a.t])||list.find(a=>a.v===f[a.t])||list[0];
-  $('note').textContent=example?'从 '+s+' 加 '+example.w+' 到 '+example.t+'，候选最大重量为 max('+i+', '+example.w+') = '+example.j+'。绿色数值表示候选已达到该容量的最优价值。':'试试其他容量，或选择上面的示例。';
+  $('note').textContent=example?tr('从 ','From ')+s+tr(' 加 ',' add ')+example.w+tr(' 到 ',' to reach ')+example.t+tr('，候选最大重量为 max(','. The largest weight becomes max(')+i+', '+example.w+') = '+example.j+tr('。绿色数值表示候选已达到该容量的最优价值。','. Green values match the optimum at the new capacity.'):tr('试试其他容量，或选择上面的示例。','Try a different capacity or one of the examples above.');
   const strip=$('strip');strip.textContent='';
   const count=Math.max(5,Math.floor(strip.clientWidth/52)), start=Math.min(Math.max(0,s-Math.floor(count/2)),1001-count);
   for(let x=start;x<start+count;x++){
     const b=document.createElement('button'); b.className=x===s?'chosen':path.has(x)?'via':'';
-    b.innerHTML='<span>'+x+'</span><b>'+shown(f[x])+'</b>';b.title='容量 '+x+'，最优价值 '+shown(f[x]);
+    b.innerHTML='<span>'+x+'</span><b>'+shown(f[x])+'</b>';b.title=tr('容量 ','Capacity ')+x+tr('，最优价值 ',', best value ')+shown(f[x]);
     b.onclick=()=>select(x);strip.append(b);
   }
   draw(s);
@@ -477,21 +503,21 @@ function select(t){
 function switchMethod() {
   const current=model?model.p.slice(1).map(v=>Number.isFinite(v)?String(v):'x').join(' '):'';
   live=location.hash==='#adaptive';
-  examples=live?liveExamples:staticExamples;
+  examples=getExamples(live);
   $('staticBtn').classList.toggle('active',!live);
   $('liveBtn').classList.toggle('active',live);
   $('staticBtn').setAttribute('aria-pressed',String(!live));
   $('liveBtn').setAttribute('aria-pressed',String(live));
   $('presets').textContent='';
   examples.forEach(([name,p,s])=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>load(p,s);$('presets').append(b)});
-  $('graphTitle').textContent=live?'已经选出的重量对':'可能共存的重量对';
-  $('graph').setAttribute('aria-label',live?'当前保留的重量和已选出的最优重量对，紫点为标记':'不同重量的有向边，箭头指向度数较大或同度数时重量较大的一端');
-  $('proof').href=live?'adaptive.md':'README.md';
-  $('source').href=live?'adaptive.hpp':'lex.hpp';
+  $('graphTitle').textContent=live?tr('已经选出的重量对','Selected pairs'):tr('可能共存的重量对','Compatible pairs');
+  $('graph').setAttribute('aria-label',live?tr('当前保留的重量和已选出的最优重量对，紫点为标记','Retained weights and selected pairs. Purple dots indicate marked vertices.'):tr('不同重量的有向边，箭头指向度数较大或同度数时重量较大的一端','Edges point to the higher degree, then the heavier weight on a tie.'));
+  $('proof').href=repo+(live?'adaptive':'static')+tr('.md','.en.md');
+  $('source').href=repo+(live?'adaptive.hpp':'lex.hpp');
   $('code').textContent=live?$('liveCode').textContent:baseCode;
-  $('codeSummary').textContent='查看 '+(live?'41':'39')+' 行核心函数与完整 C++17 头文件';
+  $('codeSummary').textContent=tr('查看 ','Show the ')+(live?'41':'39')+tr(' 行核心函数与完整 C++17 头文件','-line solver and full C++17 header');
   $('noneName').textContent=live?'adaptiveknap::NONE':'lexknap::NONE';
-  $('copy').textContent='复制头文件';
+  $('copy').textContent=tr('复制头文件','Copy header');
   if(current) load(current,cap);
   else load(examples[0][1],examples[0][2]);
 }
@@ -504,9 +530,17 @@ $('range').oninput=e=>select(e.target.value);
 $('prev').onclick=()=>select(cap-1);$('next').onclick=()=>select(cap+1);
 window.addEventListener('resize',()=>{if(model)select(cap)});
 $('copy').onclick=async()=>{
-  try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='已复制'}
-  catch(e){const z=document.createRange();z.selectNodeContents($('code'));const s=getSelection();s.removeAllRanges();s.addRange(z);$('copy').textContent='已选中，请按 Ctrl+C'}
+  try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent=tr('已复制','Copied')}
+  catch(e){const z=document.createRange();z.selectNodeContents($('code'));const s=getSelection();s.removeAllRanges();s.addRange(z);$('copy').textContent=tr('已选中，请按 Ctrl+C','Selected. Press Ctrl+C.')}
 };
+$('language').onclick=()=>{
+  const draft=$('prices').value;
+  english=!english;
+  localize();
+  switchMethod();
+  $('prices').value=draft;
+};
+localize();
 switchMethod();
 </script>
 </body>

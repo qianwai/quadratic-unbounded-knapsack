@@ -3,3 +3,10 @@ build/
 *.o
 /verify
 __pycache__/
+
+/example
+/bench
+/everyday
+/ndpc_n
+/ndpc_lowmem
+/ndpc_adaptive
