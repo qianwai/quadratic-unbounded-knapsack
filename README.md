@@ -12,7 +12,9 @@ The [41-line C++17 solver](adaptive.hpp) runs in deterministic **$O(n+U^2+T)$ ti
 
 We propose a new algorithm for all-target unbounded knapsack. It uses a graph of optimal weight pairs to extend packings with distinct weights. For repeated weights, the [online solver](adaptive.en.md) uses suffix maxima of item counts to decide which copies to try next.
 
-**To our knowledge, this combination of an online optimal-pair graph and multiplicity pruning is new. It computes all exact-fill optima in deterministic $O(n+U^2+T)$ time.**
+We combine an online graph of optimal pairs with multiplicity pruning.
+
+**To our knowledge, this is the first algorithm for all-capacities unbounded knapsack to achieve deterministic $O(n+U^2+T)$ time for all exact-fill optima.**
 
 ## Try it
 
