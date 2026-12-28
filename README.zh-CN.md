@@ -62,4 +62,4 @@ g++ -std=c++17 -O2 verify.cpp -o verify
 
 ## 相关工作
 
-[静态版证明](static.md#与已有工作的关系)对照了 [Chan 和 He](https://arxiv.org/pdf/2110.02503) 以及 [Deng、Mao 和 Zhong](https://arxiv.org/pdf/2202.13484) 的工作。相对于 Chan 和 He 的性价比剪枝算法，这里的时间上界少了一个对数因子。现有检索不足以确认全球首创。
+[静态版证明](static.md#与已有工作的关系)对照了 [Chan 和 He](https://arxiv.org/pdf/2110.02503) 以及 [Deng、Mao 和 Zhong](https://arxiv.org/pdf/2202.13484) 的工作。相对于 Chan 和 He 的性价比剪枝算法，这里的时间上界少了一个对数因子。

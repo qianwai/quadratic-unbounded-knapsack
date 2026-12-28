@@ -62,4 +62,4 @@ Download [demo.html](demo.html) with GitHub’s **Download raw file** button and
 
 ## Related work
 
-The [static proof](static.en.md#references) compares the algorithm with [Chan and He](https://arxiv.org/pdf/2110.02503) and [Deng, Mao and Zhong](https://arxiv.org/pdf/2202.13484). The time bound removes a logarithmic factor relative to the density-based algorithm of Chan and He. No claim of historical priority is made.
+The [static proof](static.en.md#references) compares the algorithm with [Chan and He](https://arxiv.org/pdf/2110.02503) and [Deng, Mao and Zhong](https://arxiv.org/pdf/2202.13484). The time bound removes a logarithmic factor relative to the density-based algorithm of Chan and He.

@@ -96,4 +96,4 @@ For $W>B$, take $q=\lceil(W-B)/b\rceil$ and return $f[W-qb]+qp_b$, preserving un
 * [Chan and He, Section 5](https://arxiv.org/pdf/2110.02503) give a density-based $O(U^2\log U+T)$ bound. See also the [official contest editorial](https://atcoder.jp/contests/ndpc/editorial/20049?lang=ja) and [ZenReKkyo’s tighter candidate bound](https://zrkkkk.hatenablog.com/entry/2026/09/09/202948).
 * [Deng, Mao and Zhong, Sections 3–5](https://arxiv.org/pdf/2202.13484) use lexicographic substructure, small supports, propagation along existing weights and witness recovery. Their Theorem 5.2 gives $O(C(U)\log^3 U+T\log^2 U)$ for min-plus convolution cost $C(U)$.
 
-Here the oriented pair graph handles distinct solutions and the counting argument limits late propagation to two attempts. See also the [single-convolution reduction](convolution.en.md). The comparison concerns these specific bounds and does not establish priority.
+Here the oriented pair graph handles distinct solutions and the counting argument limits late propagation to two attempts. See also the [single-convolution reduction](convolution.en.md).
