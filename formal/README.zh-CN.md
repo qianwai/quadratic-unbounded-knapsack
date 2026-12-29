@@ -38,8 +38,34 @@ lake env lean Audit.lean
 | [Main](Knapsack/Main.lean) · [总定理](Knapsack.lean) | 在线图、两种递推、所有容量的精确解与时间和空间计数 |
 | [Period](Knapsack/Period.lean) | 支撑集的对数上界、最高性价比物品的周期性 |
 
-## 证明边界
+## 三元组和单次卷积
 
-这里采用数学整数和按方案定义的递推。计数模型按每个状态实际选择的重量种数和图扫描长度收费，建图使用物品对枚举的统一上界。证明二次上界时用了较宽松的支撑集估计，标记点数量用累计度数直接证明。预印本中更细的稀疏参数界、三元组算法与卷积归约未包括在内。
+本节及下节的证明均晚于 v3 归档。下表定理均位于 `UK` 命名空间，[Exact](Knapsack/Exact.lean) 定义共同的答案规格。
 
-紧凑还原、后缀最大值遍历分别有定理。尚未把 C++ 逐行对应到这些数学定义，也未验证指针维护、定长整数溢出、动态分配和真实内存占用。实现层面另见 [C++ 对拍](../experiments.md)。
+| 结果 | Lean 核验的内容 |
+|---|---|
+| [`all_triples`](Knapsack/TripleResults.lean) | 对 $U>0$，两种递推都有唯一解，在每个容量上给出精确答案。在线筛选后最优值与原输入一致。 |
+| [静态](Knapsack/Triples.lean) · [在线](Knapsack/Online3.lean) | 静态版可以任选一条轻边，没有轻边时按度数定向。在线版用不同时间的登记、重边和标记信息，覆盖删除三个最轻重量得到的前驱。 |
+| [`max_witness`](Knapsack/Witness.lean) · [`decoded_essential`](Knapsack/Convolution.lean) | 单次 max-plus 卷积跳过缺失重量。用非负余数解码每个和的获胜对，即使价值为负也能恢复较大的端点。删除获胜自环后，所有必需的异重对仍保留。 |
+| [`one_convolution`](Knapsack/TripleResults.lean) | 任意满足 `MaxPlus` 规格的结果向量都能生成稀疏图，同时保证静态二元组和静态三元组递推正确。外部卷积程序需自行满足该规格。 |
+| [TripleLoad](Knapsack/TripleLoad.lean) · [Heavy](Knapsack/Heavy.lean) | 扫到容量 $t$ 时，有序登记计数至多 $9t$。到 $r^3$ 时，在线版至多有 $24r^2$ 条有向重边和 $96r$ 个标记顶点。 |
+| [Scan3](Knapsack/Scan3.lean) · [TripleBudget](Knapsack/TripleBudget.lean) | 后期至多三种高频重量，早期支撑集大小为对数级。证明扩展表扫描次数及较小度数端点的累计探查次数上界。 |
+
+[`convolution_work` 和 `online_work`](Knapsack/Growth.lean) 证明 `tripleWork` 的上界为
+
+$$
+n + P + 4T + 1 + 7680Uq,\qquad (q-1)^2\le 3U<q^2\le 12U.
+$$
+
+$P$ 单列物品对准备费用。静态版调用一次费用为 $C(U)$ 的卷积时，取 $P=C(U)$，得到 $O(n+C(U)+U^{3/2}+T)$。在线版的 $P$ 计入从单件状态尝试物品对的费用。$r$ 是满足 $4U<r^3$ 的最小正整数，只有静态版需要在运行时使用它。模型还计入输入、容量、重量槽位、边的端点、三角形检查或在线物品对探查、三元组登记、重复物品与扩展扫描。常数是保守的数学上界。这里未计实现开销，也未覆盖论文全部稀疏参数界。
+
+## 41 行求解器
+
+[`Cpp.forward_correct`](Knapsack/Execute.lean) 从只在容量零处填入 $(0,0)$ 的数值表开始，对**任意** $T$ 证明每个空表项恰好对应不可达容量，每个有限值都能由原输入达到且最优，记录的重量能带回正确的前驱表项。
+
+1. [Pointers](Knapsack/Pointers.lean)、[Visits](Knapsack/Visits.lean) 和 [Prefix](Knapsack/Prefix.lean) 从定稿前缀推出连续件数、后缀最大值、严格递减的扫描顺序与末尾重量。
+2. [Cells](Knapsack/Cells.lean)、[Push](Knapsack/Push.lean) 和 [Numeric](Knapsack/Numeric.lean) 按目标容量汇总候选值，证明数值递推。[Lists](Knapsack/Lists.lean) 证明扫描到的正重量均已保留。
+3. [Forward](Knapsack/Forward.lean)、[Merge](Knapsack/Merge.lean) 和 [Execute](Knapsack/Execute.lean) 证明向前更新过程中已定稿表项和待定表项的不变量。普通候选同值时优先取较大的重量，单件只有严格增值时才能替换已有候选。
+4. [Machine](Knapsack/Machine.lean) 在文档所列范围假设下，给出整段扣减、部分下标算式和候选价值的界。
+
+Lean 模型使用数学整数、可空表项和逻辑集合，从前缀重建辅助信息，合并重复候选。动态分配、C++ 对象语义、机器指令和编译器仍在证明范围之外。[独立 C++ 符号检查](cpp/README.zh-CN.md)覆盖原函数体到 $T=8$，[常规对拍](../experiments.md)覆盖更大输入。

@@ -38,8 +38,34 @@ lake env lean Audit.lean
 | [Main](Knapsack/Main.lean) · [Final theorem](Knapsack.lean) | Live graph, both recurrences, exact answers, work and storage bounds |
 | [Period](Knapsack/Period.lean) | Support logarithm and the large-query recurrence for a best-density item |
 
-## Scope
+## Triples and one convolution
 
-The formalization uses mathematical integers and a declarative recurrence over packings. The operation count is defined on the selected states. In particular it charges each weight visited by a scan once and a pair budget for building the graph. The proof uses a coarser support estimate than the preprint for the quadratic bound, and a direct charging argument for marks. The sharper sparse-input bounds, triple algorithms and convolution reduction remain outside this development.
+These results and the forward model below postdate the v3 archive. All theorem names below are in the `UK` namespace. [Exact](Knapsack/Exact.lean) gives the common specification.
 
-Theorems about the compact witness and the suffix walk are separate from a machine-level refinement proof. The repository does not verify the C++ source, pointer maintenance, fixed-width overflow, dynamic allocation or physical memory usage. Run the [C++ checks](../experiments.en.md) separately.
+| Result | What Lean checks |
+|---|---|
+| [`all_triples`](Knapsack/TripleResults.lean) | For $U>0$, both recurrences have a unique solution with the exact answer at every weight. The online solution preserves values on the original input. |
+| [Static](Knapsack/Triples.lean) · [Online](Knapsack/Online3.lean) | A light edge can be chosen arbitrarily. Otherwise degree orientation suffices. The online rule handles the three lightest predecessors with time-dependent registrations, promotions and marks. |
+| [`max_witness`](Knapsack/Witness.lean) · [`decoded_essential`](Knapsack/Convolution.lean) | One masked max-plus convolution encodes the winning pair for each sum. Missing weights contribute nothing. The Euclidean remainder recovers the heavier endpoint even with negative values. Discarding a winning self-loop preserves every required distinct pair. |
+| [`one_convolution`](Knapsack/TripleResults.lean) | Every vector satisfying `MaxPlus` yields a sparse graph sufficient for **both** static recurrences. No particular external convolution implementation is assumed. |
+| [TripleLoad](Knapsack/TripleLoad.lean) · [Heavy](Knapsack/Heavy.lean) | At most $9t$ ordered registration charges through weight $t$. By time $r^3$ there are at most $24r^2$ promoted ordered pairs and $96r$ marked vertices. |
+| [Scan3](Knapsack/Scan3.lean) · [TripleBudget](Knapsack/TripleBudget.lean) | At most three frequent weights at late states, logarithmic support at early states, bounded extension lists and total smaller-endpoint probes. |
+
+[`convolution_work` and `online_work`](Knapsack/Growth.lean) bound `tripleWork` by
+
+$$
+n + P + 4T + 1 + 7680Uq,\qquad (q-1)^2\le 3U<q^2\le 12U.
+$$
+
+Here $P$ is supplied separately for pair preparation. With an external convolution of cost $C(U)$, take $P=C(U)$, giving $O(n+C(U)+U^{3/2}+T)$. Online, $P$ covers the singleton pair attempts. The cube cutoff $r$ is the least positive integer with $4U<r^3$. Only the static solver needs it at run time. The charge includes input, capacities, weight slots, pair incidences, oriented triangle checks or online pair probes, triple registrations, repeats and extension scans. It omits implementation overhead. The finer input-sensitive estimates in the paper are outside this bound.
+
+## The 41-line solver
+
+[`Cpp.forward_correct`](Knapsack/Execute.lean) starts from an empty numeric table with row zero set to $(0,0)$. It proves for **every** $T$ that an absent cell is unreachable, a finite value is attained and optimal, and its stored weight leads to the correct smaller cell. The proof uses the input before singleton filtering for the output specification.
+
+1. [Pointers](Knapsack/Pointers.lean), [Visits](Knapsack/Visits.lean) and [Prefix](Knapsack/Prefix.lean) derive the run count, suffix maximum, exact decreasing scan and last weight from the settled prefix.
+2. [Cells](Knapsack/Cells.lean), [Push](Knapsack/Push.lean) and [Numeric](Knapsack/Numeric.lean) prove the numeric recurrence by grouping proposals by target. [Lists](Knapsack/Lists.lean) proves that the scans select retained weights.
+3. [Forward](Knapsack/Forward.lean), [Merge](Knapsack/Merge.lean) and [Execute](Knapsack/Execute.lean) prove an invariant for settled and pending cells. Incoming ties prefer the heavier witness. A singleton can replace an incoming proposal only on strict improvement.
+4. [Machine](Knapsack/Machine.lean) bounds block subtractions, selected index expressions and candidate values under the documented range assumptions.
+
+The forward pass is a mathematical model with integer values, optional cells and logical list membership. It recomputes auxiliary information from the prefix and consolidates duplicate proposals. Allocation, the C++ object model, machine instructions and the compiler are outside Lean. The [separate C++ symbolic check](cpp/README.md) covers the original solver body up to $T=8$. [Ordinary differential tests](../experiments.en.md) exercise larger inputs.

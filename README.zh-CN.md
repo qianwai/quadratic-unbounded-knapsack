@@ -72,9 +72,11 @@ g++ -std=c++17 -O2 verify.cpp -o verify
 
 ## Lean 4 形式化证明
 
-[主定理](formal/Knapsack.lean)覆盖静态与在线二元组算法的数学递推，证明每个容量的答案正确，并在显式计数模型下给出 $O(n+U^2+T)$ 的操作次数和 $O(U+T)$ 的逻辑存储上界。证明范围限于算法模型，C++ 源码另行对拍。[论文第 6 节（第 11–12 页）](https://zenodo.org/records/25755182/files/paper.pdf#page=11)给出了定理和计数模型。
+[二元组主定理](formal/Knapsack.lean)证明恰好装满时所有容量的答案正确，操作计数为 $O(n+U^2+T)$，逻辑存储为 $O(U+T)$。[预印本第 3 版第 6 节](https://zenodo.org/records/25755182/files/paper.pdf#page=11)介绍了这部分结果。
 
-[下载随第 3 版归档的 Lean 证明](https://zenodo.org/records/25755182/files/lean_proofs.zip?download=1) · [证明索引与复现命令](formal/README.zh-CN.md)
+当前分支新增了[静态、在线三元组算法和单次卷积归约](formal/Knapsack/TripleResults.lean)的证明。[三元组计数定理](formal/Knapsack/Growth.lean)给出物品对准备工作以外的 $O(n+U^{3/2}+T)$ 上界。[41 行求解器的向前更新模型](formal/Knapsack/Execute.lean)对任意容量证明了最优值、可达性和方案还原。[C++ 函数体的独立符号检查](formal/cpp/README.zh-CN.md)覆盖 $0\le T\le 8$。编译后的 C++ 与模型在任意规模下的等价性仍待证明。
+
+[证明索引与复现命令](formal/README.zh-CN.md) · [随第 3 版归档的早期证明](https://zenodo.org/records/25755182/files/lean_proofs.zip?download=1)
 
 ## 相关工作
 

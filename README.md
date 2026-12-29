@@ -72,9 +72,11 @@ For very few weights, ordinary DP can be faster. The [benchmark guide](experimen
 
 ## Lean 4 formalization
 
-The [main theorem](formal/Knapsack.lean) proves exact-fill correctness for the static and online pair recurrences. It bounds the modeled operations by $O(n+U^2+T)$ and logical storage by $O(U+T)$. The proofs concern the mathematical algorithms. The C++ code is tested separately. See [Section 6, pp. 11–12](https://zenodo.org/records/25755182/files/paper.pdf#page=11) for the theorem and cost model.
+The [pair theorem](formal/Knapsack.lean) proves exact-fill correctness, $O(n+U^2+T)$ modeled work and $O(U+T)$ logical storage. [Section 6 of preprint v3](https://zenodo.org/records/25755182/files/paper.pdf#page=11) covers this result.
 
-[Download the Lean proofs archived with v3](https://zenodo.org/records/25755182/files/lean_proofs.zip?download=1) · [Proof map and build instructions](formal/README.md)
+The current branch adds [static and online triples and the one-convolution reduction](formal/Knapsack/TripleResults.lean). The [triple work bound](formal/Knapsack/Growth.lean) gives $O(n+U^{3/2}+T)$ charges in addition to pair preparation. The [forward model of the 41-line solver](formal/Knapsack/Execute.lean) proves optimal values, reachability and reconstruction for arbitrary $T$. A [separate symbolic check](formal/cpp/README.md) exercises the C++ body for $0\le T\le 8$. Equivalence to compiled C++ for unbounded inputs remains open.
+
+[Proof map and build instructions](formal/README.md) · [Earlier Lean sources archived with v3](https://zenodo.org/records/25755182/files/lean_proofs.zip?download=1)
 
 ## Related work
 

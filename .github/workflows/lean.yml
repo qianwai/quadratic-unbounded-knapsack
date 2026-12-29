@@ -3,10 +3,12 @@ on:
   push:
     paths:
       - 'formal/**'
+      - 'adaptive.hpp'
       - '.github/workflows/lean.yml'
   pull_request:
     paths:
       - 'formal/**'
+      - 'adaptive.hpp'
       - '.github/workflows/lean.yml'
   workflow_dispatch:
 
@@ -41,3 +43,18 @@ jobs:
           lake build
       - name: Inspect theorem dependencies
         run: lake env lean Audit.lean
+
+  cpp:
+    name: Symbolic C++ paths (T up to 8)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the 41-line solver
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/uk-smt"
+          "$RUNNER_TEMP/uk-smt/bin/python" -m pip install z3-solver==5.5.0.0
+          "$RUNNER_TEMP/uk-smt/bin/python" formal/cpp/check.py --through 8
