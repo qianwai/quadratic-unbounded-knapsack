@@ -1,8 +1,10 @@
 # Lean 4 proofs for all-capacities unbounded knapsack
 
-**English** · [简体中文](README.zh-CN.md) · [Repository](../README.md) · [Preprint v2](https://doi.org/10.5281/zenodo.25715163)
+**English** · [简体中文](README.zh-CN.md) · [Repository](../README.md) · [Preprint v3](https://doi.org/10.5281/zenodo.25755182)
 
 [`UK.all_capacities`](Knapsack.lean) proves exact-fill correctness and bounds on a mathematical model of the static and online **pair** algorithms. Both variants have a solution to the forward recurrence. Every solution gives the same canonical packing at each reachable weight, and no packing at unreachable weights. After the online retention test, the optimum value still agrees with the original instance. The packing itself may change on ties.
+
+[Section 6 of the paper](https://zenodo.org/records/25755182/files/paper.pdf#page=11) gives the statement and derives both bounds. The [archived proof sources](https://zenodo.org/records/25755182/files/lean_proofs.zip?download=1) correspond to commit [`03b067f`](https://github.com/qianwai/quadratic-unbounded-knapsack/tree/03b067f445a2614238c819ffa2b17417837d4541/formal).
 
 ## Reproduce
 

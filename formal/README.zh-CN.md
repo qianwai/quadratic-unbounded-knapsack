@@ -1,8 +1,10 @@
 # 完全背包的 Lean 4 形式化证明
 
-[English](README.md) · **简体中文** · [仓库首页](../README.zh-CN.md) · [第 2 版预印本](https://doi.org/10.5281/zenodo.25715163)
+[English](README.md) · **简体中文** · [仓库首页](../README.zh-CN.md) · [第 3 版预印本](https://doi.org/10.5281/zenodo.25755182)
 
 [主定理 `UK.all_capacities`](Knapsack.lean) 同时覆盖静态和在线**二元组**算法的数学递推、正确性、计数复杂度及逻辑存储上界。证明包括递推解的存在性，并证明每张满足递推的表在所有可达容量上都给出最优解。不可达容量没有对应方案。在线版删除同值可替代物品后，最优值保持不变，并列方案可能变化。
+
+[论文第 6 节](https://zenodo.org/records/25755182/files/paper.pdf#page=11)给出了形式化定理与两个上界的推导。[随论文归档的证明源码](https://zenodo.org/records/25755182/files/lean_proofs.zip?download=1)对应提交 [`03b067f`](https://github.com/qianwai/quadratic-unbounded-knapsack/tree/03b067f445a2614238c819ffa2b17417837d4541/formal)。
 
 ## 本地复现
 

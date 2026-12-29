@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-[![Preprint DOI](docs/preprint-doi.svg)](https://doi.org/10.5281/zenodo.25715163)
+[![Preprint DOI](docs/preprint-doi.svg)](https://doi.org/10.5281/zenodo.25755182)
 [![Software DOI](docs/software-doi.svg)](https://doi.org/10.5281/zenodo.25712483)
 [![Lean proofs](https://github.com/qianwai/quadratic-unbounded-knapsack/actions/workflows/lean.yml/badge.svg)](https://github.com/qianwai/quadratic-unbounded-knapsack/actions/workflows/lean.yml)
 
@@ -10,7 +10,7 @@ Find the maximum value for **every exact weight** from $0$ to $T$ and reconstruc
 
 The [41-line C++17 solver](adaptive.hpp) runs in deterministic **$O(n+U^2+T)$ time** and **$O(U+T)$ space** for $n$ input items of maximum weight $U$. It builds a graph of optimal pairs as it fills the table. The implementation needs only the GNU C++ standard library.
 
-[Paper PDF](https://zenodo.org/records/25715163/files/paper.pdf?download=1) · [How it works](adaptive.en.md) · [Lean 4](formal/README.md) · [Download demo](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/download/v1.0.0/demo.html) · [Benchmarks](experiments.en.md) · [Citation](#citation)
+[Paper PDF](https://zenodo.org/records/25755182/files/paper.pdf?download=1) · [How it works](adaptive.en.md) · [Lean 4](formal/README.md) · [Download demo](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/download/v1.0.0/demo.html) · [Benchmarks](experiments.en.md) · [Citation](#citation)
 
 ## Our contribution
 
@@ -72,7 +72,9 @@ For very few weights, ordinary DP can be faster. The [benchmark guide](experimen
 
 ## Lean 4 formalization
 
-The [main theorem](formal/Knapsack.lean) proves exact-fill correctness for the static and online pair recurrences. It bounds the modeled operations by $O(n+U^2+T)$ and logical storage by $O(U+T)$. The proofs concern the mathematical algorithms. The C++ code is tested separately. See the [proof map and build instructions](formal/README.md).
+The [main theorem](formal/Knapsack.lean) proves exact-fill correctness for the static and online pair recurrences. It bounds the modeled operations by $O(n+U^2+T)$ and logical storage by $O(U+T)$. The proofs concern the mathematical algorithms. The C++ code is tested separately. See [Section 6, pp. 11–12](https://zenodo.org/records/25755182/files/paper.pdf#page=11) for the theorem and cost model.
+
+[Download the Lean proofs archived with v3](https://zenodo.org/records/25755182/files/lean_proofs.zip?download=1) · [Proof map and build instructions](formal/README.md)
 
 ## Related work
 
@@ -80,11 +82,11 @@ The [static proof](static.en.md#references) compares the algorithm with [Chan an
 
 ## Citation
 
-Cite the second preprint version for the algorithm and proofs. If you use the implementation or reproduce the benchmarks, also cite the software archive.
+Cite preprint v3 for the algorithm and proofs. If you use the implementation or reproduce the benchmarks, also cite the software archive.
 
 | Work | Version | DOI |
 |---|---|---|
-| Boshu Wang, *All-Capacities Unbounded Knapsack in Deterministic $O(n + U^2 + T)$ Time* | [Preprint v2](https://zenodo.org/records/25715163) | [10.5281/zenodo.25715163](https://doi.org/10.5281/zenodo.25715163) |
+| Boshu Wang, *All-Capacities Unbounded Knapsack in Deterministic $O(n + U^2 + T)$ Time* | [Preprint v3](https://zenodo.org/records/25755182) | [10.5281/zenodo.25755182](https://doi.org/10.5281/zenodo.25755182) |
 | C++17 solvers, verification suite and benchmark data | [v1.0.0](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/tag/v1.0.0) · [`214501f`](https://github.com/qianwai/quadratic-unbounded-knapsack/tree/214501f65e9412faf77365565560bfd3028efb65) | [10.5281/zenodo.25712483](https://doi.org/10.5281/zenodo.25712483) |
 
 [BibTeX for both works](citations.bib) · [CITATION.cff](CITATION.cff) · [All preprint versions](https://doi.org/10.5281/zenodo.25712304)
