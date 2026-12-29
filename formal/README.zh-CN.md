@@ -1,10 +1,10 @@
 # 完全背包的 Lean 4 形式化证明
 
-[English](README.md) · **简体中文** · [仓库首页](../README.zh-CN.md) · [第 3 版预印本](https://doi.org/10.5281/zenodo.25755182)
+[English](README.md) · **简体中文** · [仓库首页](../README.zh-CN.md) · [第 4 版预印本](https://doi.org/10.5281/zenodo.25765300)
 
 [主定理 `UK.all_capacities`](Knapsack.lean) 同时覆盖静态和在线**二元组**算法的数学递推、正确性、计数复杂度及逻辑存储上界。证明包括递推解的存在性，并证明每张满足递推的表在所有可达容量上都给出最优解。不可达容量没有对应方案。在线版删除同值可替代物品后，最优值保持不变，并列方案可能变化。
 
-[论文第 6 节](https://zenodo.org/records/25755182/files/paper.pdf#page=11)给出了形式化定理与两个上界的推导。[随论文归档的证明源码](https://zenodo.org/records/25755182/files/lean_proofs.zip?download=1)对应提交 [`03b067f`](https://github.com/qianwai/quadratic-unbounded-knapsack/tree/03b067f445a2614238c819ffa2b17417837d4541/formal)。
+[论文第 6 节](https://zenodo.org/records/25765300/files/paper.pdf#page=12)给出了形式化定理与两个上界的推导。[随论文归档的证明和验证程序](https://zenodo.org/records/25765300/files/lean_proofs.zip?download=1)对应提交 [`80ad47f`](https://github.com/qianwai/quadratic-unbounded-knapsack/tree/80ad47fb8ed04cebb12c7502d14ab2f3403344d6/formal)。
 
 ## 本地复现
 
@@ -40,7 +40,7 @@ lake env lean Audit.lean
 
 ## 三元组和单次卷积
 
-本节及下节的证明均晚于 v3 归档。下表定理均位于 `UK` 命名空间，[Exact](Knapsack/Exact.lean) 定义共同的答案规格。
+[第 4 版定理 4 和定理 5](https://zenodo.org/records/25765300/files/paper.pdf#page=14)见第 14–15 页。[第 7.1 节](https://zenodo.org/records/25765300/files/paper.pdf#page=16)介绍独立的 C++ 符号检查。下表定理均位于 `UK` 命名空间，[Exact](Knapsack/Exact.lean) 定义共同的答案规格。
 
 | 结果 | Lean 核验的内容 |
 |---|---|
@@ -54,10 +54,10 @@ lake env lean Audit.lean
 [`convolution_work` 和 `online_work`](Knapsack/Growth.lean) 证明 `tripleWork` 的上界为
 
 $$
-n + P + 4T + 1 + 7680Uq,\qquad (q-1)^2\le 3U<q^2\le 12U.
+n + A_{\mathrm{pair}} + 4T + 1 + 7680Uq,\qquad (q-1)^2\le 3U<q^2\le 12U.
 $$
 
-$P$ 单列物品对准备费用。静态版调用一次费用为 $C(U)$ 的卷积时，取 $P=C(U)$，得到 $O(n+C(U)+U^{3/2}+T)$。在线版的 $P$ 计入从单件状态尝试物品对的费用。$r$ 是满足 $4U<r^3$ 的最小正整数，只有静态版需要在运行时使用它。模型还计入输入、容量、重量槽位、边的端点、三角形检查或在线物品对探查、三元组登记、重复物品与扩展扫描。常数是保守的数学上界。这里未计实现开销，也未覆盖论文全部稀疏参数界。
+$A_{\mathrm{pair}}$ 单列物品对准备费用。静态版调用一次费用为 $C(U)$ 的卷积时，取 $A_{\mathrm{pair}}=C(U)$，得到 $O(n+C(U)+U^{3/2}+T)$。在线版的 $A_{\mathrm{pair}}$ 计入从单件状态尝试物品对的费用。$r$ 是满足 $4U<r^3$ 的最小正整数，只有静态版需要在运行时使用它。模型还计入输入、容量、重量槽位、边的端点、三角形检查或在线物品对探查、三元组登记、重复物品与扩展扫描。常数是保守的数学上界。这里未计实现开销，也未覆盖论文全部稀疏参数界。
 
 ## 41 行求解器
 

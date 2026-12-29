@@ -1,10 +1,10 @@
 # Lean 4 proofs for all-capacities unbounded knapsack
 
-**English** · [简体中文](README.zh-CN.md) · [Repository](../README.md) · [Preprint v3](https://doi.org/10.5281/zenodo.25755182)
+**English** · [简体中文](README.zh-CN.md) · [Repository](../README.md) · [Preprint v4](https://doi.org/10.5281/zenodo.25765300)
 
 [`UK.all_capacities`](Knapsack.lean) proves exact-fill correctness and bounds on a mathematical model of the static and online **pair** algorithms. Both variants have a solution to the forward recurrence. Every solution gives the same canonical packing at each reachable weight, and no packing at unreachable weights. After the online retention test, the optimum value still agrees with the original instance. The packing itself may change on ties.
 
-[Section 6 of the paper](https://zenodo.org/records/25755182/files/paper.pdf#page=11) gives the statement and derives both bounds. The [archived proof sources](https://zenodo.org/records/25755182/files/lean_proofs.zip?download=1) correspond to commit [`03b067f`](https://github.com/qianwai/quadratic-unbounded-knapsack/tree/03b067f445a2614238c819ffa2b17417837d4541/formal).
+[Section 6 of the paper](https://zenodo.org/records/25765300/files/paper.pdf#page=12) gives the statement and derives both bounds. The [archived proofs and verification programs](https://zenodo.org/records/25765300/files/lean_proofs.zip?download=1) correspond to commit [`80ad47f`](https://github.com/qianwai/quadratic-unbounded-knapsack/tree/80ad47fb8ed04cebb12c7502d14ab2f3403344d6/formal).
 
 ## Reproduce
 
@@ -40,7 +40,7 @@ lake env lean Audit.lean
 
 ## Triples and one convolution
 
-These results and the forward model below postdate the v3 archive. All theorem names below are in the `UK` namespace. [Exact](Knapsack/Exact.lean) gives the common specification.
+[Theorems 4 and 5](https://zenodo.org/records/25765300/files/paper.pdf#page=14) appear on pp. 14–15 of preprint v4. [Section 7.1](https://zenodo.org/records/25765300/files/paper.pdf#page=16) describes the independent C++ check. All theorem names below are in the `UK` namespace. [Exact](Knapsack/Exact.lean) gives the common specification.
 
 | Result | What Lean checks |
 |---|---|
@@ -54,10 +54,10 @@ These results and the forward model below postdate the v3 archive. All theorem n
 [`convolution_work` and `online_work`](Knapsack/Growth.lean) bound `tripleWork` by
 
 $$
-n + P + 4T + 1 + 7680Uq,\qquad (q-1)^2\le 3U<q^2\le 12U.
+n + A_{\mathrm{pair}} + 4T + 1 + 7680Uq,\qquad (q-1)^2\le 3U<q^2\le 12U.
 $$
 
-Here $P$ is supplied separately for pair preparation. With an external convolution of cost $C(U)$, take $P=C(U)$, giving $O(n+C(U)+U^{3/2}+T)$. Online, $P$ covers the singleton pair attempts. The cube cutoff $r$ is the least positive integer with $4U<r^3$. Only the static solver needs it at run time. The charge includes input, capacities, weight slots, pair incidences, oriented triangle checks or online pair probes, triple registrations, repeats and extension scans. It omits implementation overhead. The finer input-sensitive estimates in the paper are outside this bound.
+Here $A_{\mathrm{pair}}$ is supplied separately for pair preparation. With an external convolution of cost $C(U)$, take $A_{\mathrm{pair}}=C(U)$, giving $O(n+C(U)+U^{3/2}+T)$. Online, $A_{\mathrm{pair}}$ covers the singleton pair attempts. The cube cutoff $r$ is the least positive integer with $4U<r^3$. Only the static solver needs it at run time. The charge includes input, capacities, weight slots, pair incidences, oriented triangle checks or online pair probes, triple registrations, repeats and extension scans. It omits implementation overhead. The finer input-sensitive estimates in the paper are outside this bound.
 
 ## The 41-line solver
 

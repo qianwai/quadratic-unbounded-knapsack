@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文**
 
-[![论文 DOI](docs/preprint-doi.svg)](https://doi.org/10.5281/zenodo.25755182)
+[![论文 DOI](docs/preprint-doi.svg)](https://doi.org/10.5281/zenodo.25765300)
 [![软件 DOI](docs/software-doi.svg)](https://doi.org/10.5281/zenodo.25712483)
 [![Lean proofs](https://github.com/qianwai/quadratic-unbounded-knapsack/actions/workflows/lean.yml/badge.svg)](https://github.com/qianwai/quadratic-unbounded-knapsack/actions/workflows/lean.yml)
 
@@ -10,7 +10,7 @@
 
 [41 行 C++17 核心函数](adaptive.hpp) 一边填表，一边为最优物品对建图。确定性**时间 $O(n+U^2+T)$，空间 $O(U+T)$**。只需 GNU C++ 标准库。
 
-[论文 PDF](https://zenodo.org/records/25755182/files/paper.pdf?download=1) · [算法与证明](adaptive.md) · [Lean 4](formal/README.zh-CN.md) · [下载交互演示](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/download/v1.0.0/demo.html) · [对拍与实测](experiments.md) · [引用方式](#引用方式)
+[论文 PDF](https://zenodo.org/records/25765300/files/paper.pdf?download=1) · [算法与证明](adaptive.md) · [Lean 4](formal/README.zh-CN.md) · [下载交互演示](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/download/v1.0.0/demo.html) · [对拍与实测](experiments.md) · [引用方式](#引用方式)
 
 ## 我们的创新
 
@@ -72,11 +72,12 @@ g++ -std=c++17 -O2 verify.cpp -o verify
 
 ## Lean 4 形式化证明
 
-[二元组主定理](formal/Knapsack.lean)证明恰好装满时所有容量的答案正确，操作计数为 $O(n+U^2+T)$，逻辑存储为 $O(U+T)$。[预印本第 3 版第 6 节](https://zenodo.org/records/25755182/files/paper.pdf#page=11)介绍了这部分结果。
+[预印本第 4 版第 6 节](https://zenodo.org/records/25765300/files/paper.pdf#page=12)给出形式化定理及计数模型。[二元组主定理](formal/Knapsack.lean)证明全容量精确解、$O(n+U^2+T)$ 操作计数和 $O(U+T)$ 逻辑存储上界。
 
-当前分支新增了[静态、在线三元组算法和单次卷积归约](formal/Knapsack/TripleResults.lean)的证明。[三元组计数定理](formal/Knapsack/Growth.lean)给出物品对准备工作以外的 $O(n+U^{3/2}+T)$ 上界。[41 行求解器的向前更新模型](formal/Knapsack/Execute.lean)对任意容量证明了最优值、可达性和方案还原。[C++ 函数体的独立符号检查](formal/cpp/README.zh-CN.md)覆盖 $0\le T\le 8$。编译后的 C++ 与模型在任意规模下的等价性仍待证明。
+- [定理 4](https://zenodo.org/records/25765300/files/paper.pdf#page=14)覆盖静态、在线三元组递推和单次 max-plus 卷积归约。物品对准备以外的[额外工作量](formal/Knapsack/Growth.lean)为 $O(n+U^{3/2}+T)$。
+- [定理 5](https://zenodo.org/records/25765300/files/paper.pdf#page=15)对任意容量证明[向前更新模型](formal/Knapsack/Execute.lean)的最优值、可达性与方案还原。[原 C++ 函数体的符号检查](https://zenodo.org/records/25765300/files/paper.pdf#page=16)另行覆盖 $0\le U\le T\le 8$。任意规模下的源码等价性仍待证明。
 
-[证明索引与复现命令](formal/README.zh-CN.md) · [随第 3 版归档的早期证明](https://zenodo.org/records/25755182/files/lean_proofs.zip?download=1)
+[证明索引与复现命令](formal/README.zh-CN.md) · [下载第 4 版证明与验证程序](https://zenodo.org/records/25765300/files/lean_proofs.zip?download=1) · [C++ 符号检查说明](formal/cpp/README.zh-CN.md)
 
 ## 相关工作
 
@@ -84,11 +85,11 @@ g++ -std=c++17 -O2 verify.cpp -o verify
 
 ## 引用方式
 
-引用算法和证明时，请使用预印本第 3 版。使用代码或复现实验时，请同时引用软件存档。
+引用算法和证明时，请使用预印本第 4 版。使用代码或复现实验时，请同时引用软件存档。
 
 | 引用对象 | 版本 | DOI |
 |---|---|---|
-| Boshu Wang，*All-Capacities Unbounded Knapsack in Deterministic $O(n + U^2 + T)$ Time* | [预印本第 3 版](https://zenodo.org/records/25755182) | [10.5281/zenodo.25755182](https://doi.org/10.5281/zenodo.25755182) |
+| Boshu Wang，*All-Capacities Unbounded Knapsack in Deterministic $O(n + U^2 + T)$ Time* | [预印本第 4 版](https://zenodo.org/records/25765300) | [10.5281/zenodo.25765300](https://doi.org/10.5281/zenodo.25765300) |
 | C++17 实现、验证程序及实验数据 | [v1.0.0](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/tag/v1.0.0) · [`214501f`](https://github.com/qianwai/quadratic-unbounded-knapsack/tree/214501f65e9412faf77365565560bfd3028efb65) | [10.5281/zenodo.25712483](https://doi.org/10.5281/zenodo.25712483) |
 
 [BibTeX 两条引用](citations.bib) · [CITATION.cff](CITATION.cff) · [论文所有版本](https://doi.org/10.5281/zenodo.25712304)
