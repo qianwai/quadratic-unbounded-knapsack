@@ -4,12 +4,13 @@
 
 [![Preprint DOI](docs/preprint-doi.svg)](https://doi.org/10.5281/zenodo.25715163)
 [![Software DOI](docs/software-doi.svg)](https://doi.org/10.5281/zenodo.25712483)
+[![Lean proofs](https://github.com/qianwai/quadratic-unbounded-knapsack/actions/workflows/lean.yml/badge.svg)](https://github.com/qianwai/quadratic-unbounded-knapsack/actions/workflows/lean.yml)
 
 Find the maximum value for **every exact weight** from $0$ to $T$ and reconstruct an optimal packing. You can take unlimited copies of each item. Weights are positive integers, values can be negative, and some weights may be unreachable.
 
 The [41-line C++17 solver](adaptive.hpp) runs in deterministic **$O(n+U^2+T)$ time** and **$O(U+T)$ space** for $n$ input items of maximum weight $U$. It builds a graph of optimal pairs as it fills the table. The implementation needs only the GNU C++ standard library.
 
-[Paper PDF](https://zenodo.org/records/25715163/files/paper.pdf?download=1) · [How it works](adaptive.en.md) · [Download demo](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/download/v1.0.0/demo.html) · [Benchmarks](experiments.en.md) · [Citation](#citation)
+[Paper PDF](https://zenodo.org/records/25715163/files/paper.pdf?download=1) · [How it works](adaptive.en.md) · [Lean 4](formal/README.md) · [Download demo](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/download/v1.0.0/demo.html) · [Benchmarks](experiments.en.md) · [Citation](#citation)
 
 ## Our contribution
 
@@ -68,6 +69,10 @@ For very few weights, ordinary DP can be faster. The [benchmark guide](experimen
 ## Explore the transitions
 
 [Download demo.html](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/download/v1.0.0/demo.html) and open it in a browser, or inspect the [source](demo.html). Choose **Online**, then **Drop an item**. Step from weight 4 to 6 to see which transitions survive. The demo runs offline and checks each answer against ordinary DP.
+
+## Lean 4 formalization
+
+The [main theorem](formal/Knapsack.lean) proves exact-fill correctness for the static and online pair recurrences. It bounds the modeled operations by $O(n+U^2+T)$ and logical storage by $O(U+T)$. The proofs concern the mathematical algorithms. The C++ code is tested separately. See the [proof map and build instructions](formal/README.md).
 
 ## Related work
 

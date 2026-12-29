@@ -1,0 +1,5 @@
+name = "knapsack"
+version = "0.1.0"
+defaultTargets = ["Knapsack"]
+[[lean_lib]]
+name = "Knapsack"

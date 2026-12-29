@@ -4,12 +4,13 @@
 
 [![论文 DOI](docs/preprint-doi.svg)](https://doi.org/10.5281/zenodo.25715163)
 [![软件 DOI](docs/software-doi.svg)](https://doi.org/10.5281/zenodo.25712483)
+[![Lean proofs](https://github.com/qianwai/quadratic-unbounded-knapsack/actions/workflows/lean.yml/badge.svg)](https://github.com/qianwai/quadratic-unbounded-knapsack/actions/workflows/lean.yml)
 
 给定 $n$ 种物品，每种可以取无限件。求从 $0$ 到 $T$ 的**每个容量恰好装满**时的最大价值，并还原最优方案。重量为正整数，最大值为 $U$。允许负价值、缺失重量和不可达的容量。
 
 [41 行 C++17 核心函数](adaptive.hpp) 一边填表，一边为最优物品对建图。确定性**时间 $O(n+U^2+T)$，空间 $O(U+T)$**。只需 GNU C++ 标准库。
 
-[论文 PDF](https://zenodo.org/records/25715163/files/paper.pdf?download=1) · [算法与证明](adaptive.md) · [下载交互演示](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/download/v1.0.0/demo.html) · [对拍与实测](experiments.md) · [引用方式](#引用方式)
+[论文 PDF](https://zenodo.org/records/25715163/files/paper.pdf?download=1) · [算法与证明](adaptive.md) · [Lean 4](formal/README.zh-CN.md) · [下载交互演示](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/download/v1.0.0/demo.html) · [对拍与实测](experiments.md) · [引用方式](#引用方式)
 
 ## 我们的创新
 
@@ -68,6 +69,10 @@ g++ -std=c++17 -O2 verify.cpp -o verify
 ## 逐步看转移
 
 [下载 demo.html](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/download/v1.0.0/demo.html) 后用浏览器打开，或查看[演示源码](demo.html)。选择「边算边建图」和「删掉单件」，从容量 4 逐步走到 6，观察每一步还需要尝试哪些重量。演示可离线运行，每个容量都会与朴素 DP 核对。
+
+## Lean 4 形式化证明
+
+[主定理](formal/Knapsack.lean)覆盖静态与在线二元组算法的数学递推，证明每个容量的答案正确，并在显式计数模型下给出 $O(n+U^2+T)$ 的操作次数和 $O(U+T)$ 的逻辑存储上界。证明范围限于算法模型，C++ 源码另行对拍。[证明索引与复现命令](formal/README.zh-CN.md)
 
 ## 相关工作
 
