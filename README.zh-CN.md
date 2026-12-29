@@ -2,17 +2,18 @@
 
 [English](README.md) · **简体中文**
 
+[![论文 DOI](docs/preprint-doi.svg)](https://doi.org/10.5281/zenodo.25715163)
+[![软件 DOI](docs/software-doi.svg)](https://doi.org/10.5281/zenodo.25712483)
+
 给定 $n$ 种物品，每种可以取无限件。求从 $0$ 到 $T$ 的**每个容量恰好装满**时的最大价值，并还原最优方案。重量为正整数，最大值为 $U$。允许负价值、缺失重量和不可达的容量。
 
 [41 行 C++17 核心函数](adaptive.hpp) 一边填表，一边为最优物品对建图。确定性**时间 $O(n+U^2+T)$，空间 $O(U+T)$**。只需 GNU C++ 标准库。
 
-[算法与证明](adaptive.md) · [交互演示](demo.html) · [对拍与实测](experiments.md)
+[论文 PDF](https://zenodo.org/records/25715163/files/paper.pdf?download=1) · [算法与证明](adaptive.md) · [下载交互演示](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/download/v1.0.0/demo.html) · [对拍与实测](experiments.md) · [引用方式](#引用方式)
 
 ## 我们的创新
 
 我们提出了一种求解全容量完全背包的新算法。对于重量互异的方案，算法通过最优重量对构成的图寻找可以添加的物品。对于含重复重量的方案，[在线版](adaptive.md)利用各重量出现次数的后缀最大值，筛选需要再次尝试的物品。
-
-我们的创新在于将在线最优重量对图与出现次数剪枝相结合。
 
 **据我们所知，这是首个在确定性 $O(n+U^2+T)$ 时间内求出所有容量恰好装满时最优值的完全背包算法。**
 
@@ -66,8 +67,19 @@ g++ -std=c++17 -O2 verify.cpp -o verify
 
 ## 逐步看转移
 
-打开 [demo.html](demo.html)，点击 GitHub 的 **Download raw file** 下载后在浏览器中打开。选择「边算边建图」和「删掉单件」，从容量 4 逐步走到 6，观察每一步还需要尝试哪些重量。演示可离线运行，每个容量都会与朴素 DP 核对。
+[下载 demo.html](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/download/v1.0.0/demo.html) 后用浏览器打开，或查看[演示源码](demo.html)。选择「边算边建图」和「删掉单件」，从容量 4 逐步走到 6，观察每一步还需要尝试哪些重量。演示可离线运行，每个容量都会与朴素 DP 核对。
 
 ## 相关工作
 
 [静态版证明](static.md#与已有工作的关系)对照了 [Chan 和 He](https://arxiv.org/pdf/2110.02503) 以及 [Deng、Mao 和 Zhong](https://arxiv.org/pdf/2202.13484) 的工作。相对于 Chan 和 He 的性价比剪枝算法，这里的时间上界少了一个对数因子。
+
+## 引用方式
+
+引用算法和证明时，请使用预印本第 2 版。使用代码或复现实验时，请同时引用软件存档。
+
+| 引用对象 | 版本 | DOI |
+|---|---|---|
+| Boshu Wang，*All-Capacities Unbounded Knapsack in Deterministic $O(n + U^2 + T)$ Time* | [预印本第 2 版](https://zenodo.org/records/25715163) | [10.5281/zenodo.25715163](https://doi.org/10.5281/zenodo.25715163) |
+| C++17 实现、验证程序及实验数据 | [v1.0.0](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/tag/v1.0.0) · [`214501f`](https://github.com/qianwai/quadratic-unbounded-knapsack/tree/214501f65e9412faf77365565560bfd3028efb65) | [10.5281/zenodo.25712483](https://doi.org/10.5281/zenodo.25712483) |
+
+[BibTeX 两条引用](citations.bib) · [CITATION.cff](CITATION.cff) · [论文所有版本](https://doi.org/10.5281/zenodo.25712304)

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="24" viewBox="0 0 240 24" role="img" aria-label="Preprint DOI 10.5281/zenodo.25715163">
+  <title>Preprint DOI 10.5281/zenodo.25715163</title>
+  <clipPath id="bounds"><rect width="240" height="24" rx="4"/></clipPath>
+  <g clip-path="url(#bounds)">
+    <path fill="#303942" d="M0 0h68v24H0z"/>
+    <path fill="#245690" d="M68 0h172v24H68z"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Arial,sans-serif" font-size="12">
+    <text x="34" y="16" font-weight="bold">Preprint</text>
+    <text x="154" y="16">10.5281/zenodo.25715163</text>
+  </g>
+</svg>

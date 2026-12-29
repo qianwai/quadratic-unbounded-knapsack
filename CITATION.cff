@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: >-
+  Cite the preprint for the algorithm and its proofs. Cite the archived
+  software as well if you use the implementation or reproduce the benchmarks.
+type: software
+title: "quadratic-unbounded-knapsack: 41-line online solver and verification suite for all-capacities unbounded knapsack in deterministic O(n + U^2 + T) time"
+authors:
+  - family-names: Wang
+    given-names: Boshu
+    affiliation: East China University of Science and Technology
+version: "1.0.0"
+date-released: "2026-12-28"
+commit: "214501f65e9412faf77365565560bfd3028efb65"
+doi: "10.5281/zenodo.25712483"
+repository-code: "https://github.com/qianwai/quadratic-unbounded-knapsack"
+url: "https://zenodo.org/records/25712483"
+preferred-citation:
+  type: unpublished
+  title: "All-Capacities Unbounded Knapsack in Deterministic O(n + U^2 + T) Time"
+  authors:
+    - family-names: Wang
+      given-names: Boshu
+      affiliation: East China University of Science and Technology
+  year: 2026
+  date-published: "2026-12-28"
+  version: "2"
+  notes: "Zenodo preprint, version 2"
+  doi: "10.5281/zenodo.25715163"
+  url: "https://zenodo.org/records/25715163"

@@ -2,17 +2,18 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
+[![Preprint DOI](docs/preprint-doi.svg)](https://doi.org/10.5281/zenodo.25715163)
+[![Software DOI](docs/software-doi.svg)](https://doi.org/10.5281/zenodo.25712483)
+
 Find the maximum value for **every exact weight** from $0$ to $T$ and reconstruct an optimal packing. You can take unlimited copies of each item. Weights are positive integers, values can be negative, and some weights may be unreachable.
 
 The [41-line C++17 solver](adaptive.hpp) runs in deterministic **$O(n+U^2+T)$ time** and **$O(U+T)$ space** for $n$ input items of maximum weight $U$. It builds a graph of optimal pairs as it fills the table. The implementation needs only the GNU C++ standard library.
 
-[How it works](adaptive.en.md) · [Interactive demo](demo.html) · [Benchmarks](experiments.en.md)
+[Paper PDF](https://zenodo.org/records/25715163/files/paper.pdf?download=1) · [How it works](adaptive.en.md) · [Download demo](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/download/v1.0.0/demo.html) · [Benchmarks](experiments.en.md) · [Citation](#citation)
 
 ## Our contribution
 
 We propose a new algorithm for all-target unbounded knapsack. It uses a graph of optimal weight pairs to extend packings with distinct weights. For repeated weights, the [online solver](adaptive.en.md) uses suffix maxima of item counts to decide which copies to try next.
-
-We combine an online graph of optimal pairs with multiplicity pruning.
 
 **To our knowledge, this is the first algorithm for all-capacities unbounded knapsack to achieve deterministic $O(n+U^2+T)$ time for all exact-fill optima.**
 
@@ -66,8 +67,19 @@ For very few weights, ordinary DP can be faster. The [benchmark guide](experimen
 
 ## Explore the transitions
 
-Download [demo.html](demo.html) with GitHub’s **Download raw file** button and open it locally. Choose **Online**, then **Drop an item**. Step from weight 4 to 6 to see which transitions survive. The demo runs offline and checks each answer against ordinary DP.
+[Download demo.html](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/download/v1.0.0/demo.html) and open it in a browser, or inspect the [source](demo.html). Choose **Online**, then **Drop an item**. Step from weight 4 to 6 to see which transitions survive. The demo runs offline and checks each answer against ordinary DP.
 
 ## Related work
 
 The [static proof](static.en.md#references) compares the algorithm with [Chan and He](https://arxiv.org/pdf/2110.02503) and [Deng, Mao and Zhong](https://arxiv.org/pdf/2202.13484). The time bound removes a logarithmic factor relative to the density-based algorithm of Chan and He.
+
+## Citation
+
+Cite the second preprint version for the algorithm and proofs. If you use the implementation or reproduce the benchmarks, also cite the software archive.
+
+| Work | Version | DOI |
+|---|---|---|
+| Boshu Wang, *All-Capacities Unbounded Knapsack in Deterministic $O(n + U^2 + T)$ Time* | [Preprint v2](https://zenodo.org/records/25715163) | [10.5281/zenodo.25715163](https://doi.org/10.5281/zenodo.25715163) |
+| C++17 solvers, verification suite and benchmark data | [v1.0.0](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/tag/v1.0.0) · [`214501f`](https://github.com/qianwai/quadratic-unbounded-knapsack/tree/214501f65e9412faf77365565560bfd3028efb65) | [10.5281/zenodo.25712483](https://doi.org/10.5281/zenodo.25712483) |
+
+[BibTeX for both works](citations.bib) · [CITATION.cff](CITATION.cff) · [All preprint versions](https://doi.org/10.5281/zenodo.25712304)
