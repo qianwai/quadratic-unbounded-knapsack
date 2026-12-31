@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All-Capacities Unbounded Knapsack in Deterministic O(n + U^2 + T) Time</title>
+<meta name="description" content="Boshu Wang’s preprint on deterministic all-capacities unbounded knapsack. Read the abstract, PDF, Lean 4 results and citation for version 4.">
+<meta name="author" content="Boshu Wang">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://qianwai.github.io/quadratic-unbounded-knapsack/paper/">
+
+<meta property="og:title" content="All-Capacities Unbounded Knapsack in Deterministic O(n + U^2 + T) Time">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Boshu Wang’s preprint on deterministic all-capacities unbounded knapsack. Read the abstract, PDF, Lean 4 results and citation for version 4.">
+<meta property="og:url" content="https://qianwai.github.io/quadratic-unbounded-knapsack/paper/">
+<meta property="og:image" content="https://qianwai.github.io/quadratic-unbounded-knapsack/cover.png">
+<meta property="og:image:alt" content="Unbounded knapsack · 3 + 2 + 2 = 7">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../lab.css">
+
+<meta name="citation_title" content="All-Capacities Unbounded Knapsack in Deterministic O(n + U^2 + T) Time">
+<meta name="citation_author" content="Wang, Boshu">
+<meta name="citation_author_institution" content="East China University of Science and Technology">
+<meta name="citation_publication_date" content="2026/12/30">
+<meta name="citation_doi" content="10.5281/zenodo.25765300">
+<meta name="citation_pdf_url" content="https://qianwai.github.io/quadratic-unbounded-knapsack/paper/paper.pdf">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="unbounded knapsack, dynamic programming, max-plus convolution, Lean 4">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "All-Capacities Unbounded Knapsack in Deterministic O(n + U^2 + T) Time",
+  "author": {"@type":"Person","givenName":"Boshu","familyName":"Wang","affiliation":{"@type":"CollegeOrUniversity","name":"East China University of Science and Technology"}},
+  "datePublished":"2026-12-30",
+  "version":"4",
+  "inLanguage":"en",
+  "url":"https://qianwai.github.io/quadratic-unbounded-knapsack/paper/",
+  "sameAs":"https://doi.org/10.5281/zenodo.25765300",
+  "license":"https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree":true,
+  "encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://qianwai.github.io/quadratic-unbounded-knapsack/paper/paper.pdf"}
+}
+</script>
+</head>
+<body>
+<header><nav class="wrap">
+<a class="brand" href="../"><img src="../mark.svg" width="31" height="31" alt="">Knapsack Lab</a>
+<a href="../">Interactive demo</a>
+<a class="proof" href="https://github.com/qianwai/quadratic-unbounded-knapsack/tree/main/formal">Lean proofs</a>
+<a href="https://github.com/qianwai/quadratic-unbounded-knapsack">GitHub <span aria-hidden="true">↗</span></a>
+<a href="../zh/" class="lang" lang="zh-CN" id="lang">中文</a>
+</nav></header>
+<main class="wrap article">
+<div class="kicker">Preprint v4 &nbsp;·&nbsp; 30 December 2026</div>
+<h1>All-Capacities Unbounded Knapsack in Deterministic <i>O(n + U² + T)</i> Time</h1>
+<p class="byline"><strong>Boshu Wang</strong> &nbsp;·&nbsp; East China University of Science and Technology</p>
+<div class="refs"><a class="cta" href="paper.pdf">Read PDF &nbsp; ↗</a>
+<a href="../">Try the algorithm</a>
+<a href="https://zenodo.org/records/25765300/files/lean_proofs.zip?download=1">Lean 4 proofs</a>
+<a href="https://github.com/qianwai/quadratic-unbounded-knapsack/blob/main/citations.bib">BibTeX</a></div>
+<h2>Abstract</h2>
+<p>Given <i>n</i> item types of positive integer weight at most <i>U</i> and signed integer value, we compute the optimum for every exact weight from 0 through <i>T</i> with unlimited copies. Our deterministic algorithm takes <i>O(n + U² + T)</i> time and <i>O(U + T)</i> space, including a reconstruction witness for each reachable positive weight.</p>
+<p>Lexicographic tie-breaking makes every submultiset of a chosen optimum optimal at its own weight. Consequently, distinct weights in the optimum form a clique in a graph with fewer than <i>2U</i> edges, and distinct submultisets have distinct weights. These properties limit the search for a new weight and leave at most two repeat trials at each sufficiently large state. A triple extension reduces the problem to one max-plus convolution and <i>O(n + U<sup>3/2</sup> + T)</i> additional work.</p>
+<p>In Lean 4 we prove correctness and work bounds for both pair and triple algorithms, verify the reduction and establish optimality and reconstruction for a numeric forward model.</p>
+<h2>Reading guide</h2>
+<div class="guide-list">
+<a href="paper.pdf#page=9">Triples and the convolution reduction <span>pp. 9–11 ↗</span></a>
+<a href="paper.pdf#page=12">Lean 4 theorems and cost models <span>pp. 12–15 ↗</span></a>
+<a href="paper.pdf#page=16">Bounded C++ checks and benchmarks <span>pp. 16–17 ↗</span></a>
+<a href="paper.pdf#page=19">The 41-line online solver <span>p. 19 ↗</span></a>
+</div>
+<p class="scope">The Lean proof covers the numeric model for every horizon. The separate symbolic check of the C++ body covers 0 ≤ U ≤ T ≤ 8 under the stated range assumptions. General source equivalence remains open.</p>
+<footer><a href="https://doi.org/10.5281/zenodo.25765300">10.5281/zenodo.25765300</a><a href="https://creativecommons.org/licenses/by/4.0/">Paper · CC BY 4.0</a></footer>
+</main></body></html>

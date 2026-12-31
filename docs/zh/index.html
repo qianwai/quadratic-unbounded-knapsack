@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>41 行求解全容量完全背包 · 交互演示</title>
+<meta name="description" content="在线演示全容量完全背包的确定性 O(n + U² + T) 算法。修改物品重量和价值，查看每个容量的最优解、方案还原和转移过程，对比 41 行在线版和静态版，阅读 Lean 4 证明与论文。">
+<meta name="author" content="Boshu Wang">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://qianwai.github.io/quadratic-unbounded-knapsack/zh/">
+<link rel="alternate" hreflang="en" href="https://qianwai.github.io/quadratic-unbounded-knapsack/">
+<link rel="alternate" hreflang="zh-Hans" href="https://qianwai.github.io/quadratic-unbounded-knapsack/zh/">
+<link rel="alternate" hreflang="x-default" href="https://qianwai.github.io/quadratic-unbounded-knapsack/">
+<meta property="og:title" content="41 行求解全容量完全背包 · 交互演示">
+<meta property="og:type" content="website">
+<meta property="og:description" content="在线演示全容量完全背包的确定性 O(n + U² + T) 算法。修改物品重量和价值，查看每个容量的最优解、方案还原和转移过程，对比 41 行在线版和静态版，阅读 Lean 4 证明与论文。">
+<meta property="og:url" content="https://qianwai.github.io/quadratic-unbounded-knapsack/zh/">
+<meta property="og:image" content="https://qianwai.github.io/quadratic-unbounded-knapsack/cover.png">
+<meta property="og:image:alt" content="Unbounded knapsack · 3 + 2 + 2 = 7">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../lab.css">
+<script defer src="../solver.js"></script>
+<script defer src="../lab.js"></script>
+</head>
+<body>
+<header><nav class="wrap">
+<a class="brand" href="../zh/"><img src="../mark.svg" width="31" height="31" alt="">Knapsack Lab</a>
+<a href="../paper/">论文</a>
+<a class="proof" href="https://github.com/qianwai/quadratic-unbounded-knapsack/tree/main/formal/README.zh-CN.md">Lean 证明</a>
+<a href="https://github.com/qianwai/quadratic-unbounded-knapsack/blob/main/README.zh-CN.md">GitHub <span aria-hidden="true">↗</span></a>
+<a href="../" class="lang" lang="en" id="lang">English</a>
+</nav></header>
+<main class="wrap">
+<div class="intro">
+  <div>
+    <h1>全容量完全背包</h1>
+    <p>每种物品可以取无限件。恰好装满每个容量时，最多能获得多少价值？</p>
+  </div>
+  <aside><div>确定性时间<b>O(n + U² + T)</b></div><div>空间<b>O(U + T)</b></div></aside>
+</div>
+<div id="lab">
+<noscript>启用 JavaScript 即可编辑示例。容量为 7 时，3 + 2 + 2 的最优价值为 11。</noscript>
+</div>
+<section class="guide">
+  <h2>为什么能少试一些物品？</h2>
+  <p>第一个示例中，单件重量 4 的物品价值为 6，两件重量 2 的物品总价值也是 6。把任意方案中的 4 换成两个 2，总重量和价值都不变。在线算法从此就能略过重量 4。</p>
+  <p>给定 n 种物品，最大重量为 U，算法一次求出从 0 到 T 的所有答案。稀疏图记录可以搭配的重量对。如果某种重量重复出现，算法会利用出现次数筛选下一步的候选。</p>
+  <div class="refs">
+    <a href="https://github.com/qianwai/quadratic-unbounded-knapsack/blob/main/adaptive.hpp">41 行 C++17 源码 ↗</a>
+    <a href="https://github.com/qianwai/quadratic-unbounded-knapsack/blob/main/adaptive.md">正确性证明 ↗</a>
+    <a href="https://github.com/qianwai/quadratic-unbounded-knapsack/blob/main/experiments.md">实验数据 ↗</a>
+    <a href="../paper/paper.pdf">阅读 PDF ↗</a>
+  </div>
+</section>
+</main>
+<footer class="wrap"><span>汪博澍 · 华东理工大学</span><a href="https://doi.org/10.5281/zenodo.25765300">Zenodo v4 ↗</a></footer>
+</body>
+</html>

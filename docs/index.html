@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unbounded Knapsack in 41 Lines · Interactive Demo</title>
+<meta name="description" content="Explore a deterministic O(n + U² + T) unbounded knapsack algorithm. Change weights and values, reconstruct an optimal exact fill and compare the 41-line C++17 online algorithm with the static solver.">
+<meta name="author" content="Boshu Wang">
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://qianwai.github.io/quadratic-unbounded-knapsack/">
+<link rel="alternate" hreflang="en" href="https://qianwai.github.io/quadratic-unbounded-knapsack/">
+<link rel="alternate" hreflang="zh-Hans" href="https://qianwai.github.io/quadratic-unbounded-knapsack/zh/">
+<link rel="alternate" hreflang="x-default" href="https://qianwai.github.io/quadratic-unbounded-knapsack/">
+<meta property="og:title" content="Unbounded Knapsack in 41 Lines · Interactive Demo">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Explore a deterministic O(n + U² + T) unbounded knapsack algorithm. Change weights and values, reconstruct an optimal exact fill and compare the 41-line C++17 online algorithm with the static solver.">
+<meta property="og:url" content="https://qianwai.github.io/quadratic-unbounded-knapsack/">
+<meta property="og:image" content="https://qianwai.github.io/quadratic-unbounded-knapsack/cover.png">
+<meta property="og:image:alt" content="Unbounded knapsack · 3 + 2 + 2 = 7">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./lab.css">
+<script defer src="./solver.js"></script>
+<script defer src="./lab.js"></script>
+</head>
+<body>
+<header><nav class="wrap">
+<a class="brand" href="./"><img src="./mark.svg" width="31" height="31" alt="">Knapsack Lab</a>
+<a href="./paper/">Paper</a>
+<a class="proof" href="https://github.com/qianwai/quadratic-unbounded-knapsack/tree/main/formal">Lean proofs</a>
+<a href="https://github.com/qianwai/quadratic-unbounded-knapsack">GitHub <span aria-hidden="true">↗</span></a>
+<a href="./zh/" class="lang" lang="zh-CN" id="lang">中文</a>
+</nav></header>
+<main class="wrap">
+<div class="intro">
+  <div>
+    <h1>Unbounded knapsack</h1>
+    <p>Fill each capacity exactly. Use as many copies of each item as you like.</p>
+  </div>
+  <aside><div>Deterministic time<b>O(n + U² + T)</b></div><div>Space<b>O(U + T)</b></div></aside>
+</div>
+<div id="lab">
+<noscript>Enable JavaScript to edit the example. At weight 7, a packing of 3 + 2 + 2 has value 11.</noscript>
+</div>
+<section class="guide">
+  <h2>Why can we skip an item?</h2>
+  <p>In the first example, one item of weight 4 and two items of weight 2 both earn 6. Any packing that uses a 4 can replace it with two 2s at no cost. The online solver can drop the 4 forever.</p>
+  <p>For n item types with maximum weight U, the algorithm computes the entire table through capacity T. A sparse graph records which pairs occur together. When weights repeat, their counts restrict the next moves.</p>
+  <div class="refs">
+    <a href="https://github.com/qianwai/quadratic-unbounded-knapsack/blob/main/adaptive.hpp">41-line C++17 solver ↗</a>
+    <a href="https://github.com/qianwai/quadratic-unbounded-knapsack/blob/main/adaptive.en.md">Correctness proof ↗</a>
+    <a href="https://github.com/qianwai/quadratic-unbounded-knapsack/blob/main/experiments.en.md">Benchmarks ↗</a>
+    <a href="./paper/paper.pdf">Read PDF ↗</a>
+  </div>
+</section>
+</main>
+<footer class="wrap"><span>Boshu Wang · East China University of Science and Technology</span><a href="https://doi.org/10.5281/zenodo.25765300">Zenodo v4 ↗</a></footer>
+</body>
+</html>

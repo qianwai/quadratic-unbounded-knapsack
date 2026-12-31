@@ -2,6 +2,8 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
+**[Interactive demo](https://qianwai.github.io/quadratic-unbounded-knapsack/)** · [41 lines of C++](adaptive.hpp) · [Paper and abstract](https://qianwai.github.io/quadratic-unbounded-knapsack/paper/) · [PDF](https://qianwai.github.io/quadratic-unbounded-knapsack/paper/paper.pdf) · [Lean 4 proofs](formal/README.md) · [Benchmarks](experiments.en.md) · [Cite](#citation)
+
 [![Preprint DOI](docs/preprint-doi.svg)](https://doi.org/10.5281/zenodo.25765300)
 [![Software DOI](docs/software-doi.svg)](https://doi.org/10.5281/zenodo.25712483)
 [![Lean proofs](https://github.com/qianwai/quadratic-unbounded-knapsack/actions/workflows/lean.yml/badge.svg)](https://github.com/qianwai/quadratic-unbounded-knapsack/actions/workflows/lean.yml)
@@ -10,7 +12,7 @@ Find the maximum value for **every exact weight** from $0$ to $T$ and reconstruc
 
 The [41-line C++17 solver](adaptive.hpp) runs in deterministic **$O(n+U^2+T)$ time** and **$O(U+T)$ space** for $n$ input items of maximum weight $U$. It builds a graph of optimal pairs as it fills the table. The implementation needs only the GNU C++ standard library.
 
-[Paper PDF](https://zenodo.org/records/25765300/files/paper.pdf?download=1) · [How it works](adaptive.en.md) · [Lean 4](formal/README.md) · [Download demo](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/download/v1.0.0/demo.html) · [Benchmarks](experiments.en.md) · [Citation](#citation)
+[![Weights 3, 2 and 2 fill capacity 7 with optimal value 11](docs/packing.svg)](https://qianwai.github.io/quadratic-unbounded-knapsack/)
 
 ## Our contribution
 
@@ -68,7 +70,9 @@ For very few weights, ordinary DP can be faster. The [benchmark guide](experimen
 
 ## Explore the transitions
 
-[Download demo.html](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/download/v1.0.0/demo.html) and open it in a browser, or inspect the [source](demo.html). Choose **Online**, then **Drop an item**. Step from weight 4 to 6 to see which transitions survive. The demo runs offline and checks each answer against ordinary DP.
+[Open the demo](https://qianwai.github.io/quadratic-unbounded-knapsack/) and raise the value of weight 4 from 6 to 7. At capacity 7, the best packing changes from **3 + 2 + 2** to **4 + 3**, and the value rises from 11 to 12. Switch between the online and static solvers to compare their next moves. Use **Share** to copy a link to the current instance.
+
+The demo runs in your browser and checks capacities 0 through 1,000 against ordinary DP. [Derivation](adaptive.en.md) · [Standalone offline version](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/download/v1.0.0/demo.html) · [Offline source](demo.html)
 
 ## Lean 4 formalization
 

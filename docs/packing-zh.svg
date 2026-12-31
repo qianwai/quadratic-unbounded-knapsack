@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="168" viewBox="0 0 1024 168" role="img" aria-labelledby="caption">
+<title id="caption">容量 7，最优价值 11。把重量 4 的价值调到 7 后，答案变为 12。</title>
+<rect width="1024" height="168" rx="14" fill="#f3f6fc"/>
+<g font-family="Segoe UI, Microsoft YaHei, sans-serif">
+<text x="30" y="35" fill="#314668" font-size="17" font-weight="600">恰好装满容量 7</text>
+<g fill="#fff" text-anchor="middle">
+<rect x="30" y="50" width="246" height="75" rx="8" fill="#008475"/>
+<text x="153" y="82" font-size="24" font-weight="700">3</text>
+<text x="153" y="109" font-size="16">价值 +5</text>
+<rect x="280" y="50" width="162" height="75" rx="8" fill="#2e56d4"/>
+<text x="361" y="82" font-size="24" font-weight="700">2</text>
+<text x="361" y="109" font-size="16">价值 +3</text>
+<rect x="446" y="50" width="162" height="75" rx="8" fill="#2e56d4"/>
+<text x="527" y="82" font-size="24" font-weight="700">2</text>
+<text x="527" y="109" font-size="16">价值 +3</text>
+</g>
+<g text-anchor="middle" fill="#667794" font-size="15">
+<text x="30" y="149">0</text><text x="112.5" y="149">1</text><text x="195" y="149">2</text><text x="277.5" y="149">3</text><text x="360" y="149">4</text><text x="442.5" y="149">5</text><text x="525" y="149">6</text><text x="607.5" y="149">7</text>
+</g>
+<path d="M642 25V143" stroke="#d0daec"/>
+<g transform="translate(673 0)">
+<text y="44" font-size="17" font-weight="600" fill="#314668">最优价值</text>
+<text y="85" fill="#15233e" font-size="33" font-weight="700">5 + 3 + 3 = <tspan fill="#2e50c9">11</tspan></text>
+<text y="130" font-size="18" fill="#2e50c9" font-weight="600">调整价值，看看答案如何变化 ↗</text>
+</g>
+</g></svg>

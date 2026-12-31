@@ -2,6 +2,8 @@
 
 [English](README.md) · **简体中文**
 
+**[在线演示](https://qianwai.github.io/quadratic-unbounded-knapsack/zh/)** · [41 行源码](adaptive.hpp) · [论文与摘要](https://qianwai.github.io/quadratic-unbounded-knapsack/paper/) · [PDF 原文](https://qianwai.github.io/quadratic-unbounded-knapsack/paper/paper.pdf) · [Lean 4 证明](formal/README.zh-CN.md) · [实验](experiments.md) · [引用](#引用方式)
+
 [![论文 DOI](docs/preprint-doi.svg)](https://doi.org/10.5281/zenodo.25765300)
 [![软件 DOI](docs/software-doi.svg)](https://doi.org/10.5281/zenodo.25712483)
 [![Lean proofs](https://github.com/qianwai/quadratic-unbounded-knapsack/actions/workflows/lean.yml/badge.svg)](https://github.com/qianwai/quadratic-unbounded-knapsack/actions/workflows/lean.yml)
@@ -10,7 +12,7 @@
 
 [41 行 C++17 核心函数](adaptive.hpp) 一边填表，一边为最优物品对建图。确定性**时间 $O(n+U^2+T)$，空间 $O(U+T)$**。只需 GNU C++ 标准库。
 
-[论文 PDF](https://zenodo.org/records/25765300/files/paper.pdf?download=1) · [算法与证明](adaptive.md) · [Lean 4](formal/README.zh-CN.md) · [下载交互演示](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/download/v1.0.0/demo.html) · [对拍与实测](experiments.md) · [引用方式](#引用方式)
+[![容量 7 由 3、2、2 拼成，最优价值为 11](docs/packing-zh.svg)](https://qianwai.github.io/quadratic-unbounded-knapsack/zh/)
 
 ## 我们的创新
 
@@ -68,7 +70,9 @@ g++ -std=c++17 -O2 verify.cpp -o verify
 
 ## 逐步看转移
 
-[下载 demo.html](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/download/v1.0.0/demo.html) 后用浏览器打开，或查看[演示源码](demo.html)。选择「边算边建图」和「删掉单件」，从容量 4 逐步走到 6，观察每一步还需要尝试哪些重量。演示可离线运行，每个容量都会与朴素 DP 核对。
+[打开在线演示](https://qianwai.github.io/quadratic-unbounded-knapsack/zh/)，把重量 4 的价值从 6 调到 7。容量 7 的最优方案会从 **3 + 2 + 2** 变成 **4 + 3**，最优价值从 11 升到 12。切换在线版和静态版可以比较两种算法会尝试哪些转移。选择「分享」就能复制包含当前输入和容量的链接。
+
+演示在浏览器内计算，用普通 DP 逐格核对容量 0 至 1000。[算法推导](adaptive.md) · [下载独立离线版](https://github.com/qianwai/quadratic-unbounded-knapsack/releases/download/v1.0.0/demo.html) · [离线版源码](demo.html)
 
 ## Lean 4 形式化证明
 
